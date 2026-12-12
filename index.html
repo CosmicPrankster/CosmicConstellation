@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name — Work</title>
+  <meta name="description" content="Projects, concepts and experiments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#top" data-site="name">Your Name</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#active">Active</a>
+      <a href="#discontinued">Discontinued</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ABOUT ------------------------------------------------------------>
+    <section id="about" class="about">
+      <div class="about-photo">
+        <img id="portrait" src="assets/portrait-placeholder.svg" alt="Portrait">
+        <span class="orbit" aria-hidden="true"></span>
+      </div>
+      <div class="about-text">
+        <p class="eyebrow" data-site="role">Founder · PASI</p>
+        <h1 data-site="name">Your Name</h1>
+        <p class="tagline" data-site="tagline">Tagline</p>
+        <div id="about-body"></div>
+        <p class="pasi"><strong data-pasi="label">PASI</strong> <span data-pasi="expansion"></span></p>
+        <ul class="links" id="links"></ul>
+      </div>
+      <a class="scroll-hint" href="#active" aria-label="Scroll to projects">↓</a>
+    </section>
+
+    <!-- ACTIVE ----------------------------------------------------------->
+    <section id="active" class="sky">
+      <div class="sky-head">
+        <p class="eyebrow">01 — Ongoing</p>
+        <h2>Concepts &amp; ideas</h2>
+        <p class="hint">Hover a star to bring it forward. Click to open its deck.</p>
+      </div>
+      <div class="constellation" id="constellation-active"></div>
+    </section>
+
+    <!-- DISCONTINUED ----------------------------------------------------->
+    <section id="discontinued" class="sky sky--dead">
+      <div class="sky-head">
+        <p class="eyebrow">02 — Burnt out</p>
+        <h2>Discontinued</h2>
+        <p class="hint">Dead stars. Hover to see why.</p>
+      </div>
+      <div class="constellation" id="constellation-discontinued"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> <span data-site="name">Your Name</span></p>
+  </footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/constellation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
