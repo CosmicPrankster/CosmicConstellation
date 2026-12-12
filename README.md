@@ -1,6 +1,9 @@
 # Cosmic Constellation
 
-A portfolio site: a short About section (you + PASI), then two loose clusters of project images.
+A portfolio site in three full-screen sections (scroll snaps from one to the next):
+a short About section (you + PASI), then **Active** and **Discontinued** clusters of project images.
+Behind it all sits a faint constellation shaped like *Aquilolamna*, the extinct "eagle shark"
+(`js/aquilolamna.js`, points listed top-half only and mirrored).
 At rest they're just images. The constellation only appears through interaction:
 
 - move the cursor near the cards and lines start joining the ones around it;
@@ -17,7 +20,7 @@ Almost everything lives in **`js/content.js`**:
 
 | What | Where |
 |---|---|
-| Name, about text, links | `SITE` |
+| Name, about text, email | `SITE` |
 | Your photo | drop it in `assets/`, set `SITE.portrait` |
 | Active projects + their slide decks | `ACTIVE` |
 | Discontinued projects + reasons | `DISCONTINUED` |
@@ -40,6 +43,7 @@ css/style.css       main styles + theme variables
 css/deck.css        deck styles
 js/content.js       ← your content
 js/shared.js        placeholder images
+js/aquilolamna.js   background constellation figure
 js/constellation.js the interactive constellation
 js/main.js          main page wiring
 js/deck.js          deck navigation (arrows / space / swipe / dots / Esc)

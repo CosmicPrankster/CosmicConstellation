@@ -4,36 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Name</title>
-  <meta name="claude:search" content="A minimal dark portfolio template. A short about section with a portrait, then two loose clusters of project images; moving the cursor through them draws constellation lines between nearby cards, and hovering one brings it forward. Active ideas open slide decks, discontinued ones flash the reason. Filler content throughout.">
+  <meta name="claude:search" content="A minimal dark portfolio template in three full-screen sections: a short about section with a portrait over a faint constellation shaped like the extinct eagle shark Aquilolamna, then Active and Discontinued project clusters. Moving the cursor through the images draws constellation lines between them; hovering one brings it forward. Filler content throughout.">
   <meta name="description" content="Projects, concepts and experiments.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-section="about">
+  <svg class="aquilolamna" id="aquilolamna" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg>
+
   <main>
-    <section class="about">
+    <section class="page about" id="about" data-section="about">
       <img id="portrait" src="assets/portrait-placeholder.svg" alt="Portrait">
       <div>
         <h1 data-site="name">Your Name</h1>
         <div id="about-body"></div>
-        <ul class="links" id="links"></ul>
+        <a class="email" id="email" href="#"></a>
       </div>
     </section>
 
-    <section class="sky" id="active" aria-label="Ongoing projects">
+    <section class="page sky" id="active" data-section="active" aria-labelledby="h-active">
+      <h2 class="title title--active" id="h-active">Active</h2>
       <div class="constellation" id="constellation-active"></div>
     </section>
 
-    <section class="sky sky--dead" aria-label="Discontinued projects">
-      <p class="label">Discontinued</p>
+    <section class="page sky sky--dead" id="discontinued" data-section="discontinued" aria-labelledby="h-dead">
+      <h2 class="title title--dead" id="h-dead">Discontinued</h2>
       <div class="constellation" id="constellation-discontinued"></div>
     </section>
   </main>
 
   <script src="js/content.js"></script>
   <script src="js/shared.js"></script>
+  <script src="js/aquilolamna.js"></script>
   <script src="js/constellation.js"></script>
   <script src="js/main.js"></script>
 </body>

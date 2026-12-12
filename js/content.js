@@ -16,10 +16,7 @@ window.SITE = {
     "Filler paragraph about you. Who you are, where you're based, what you care about. Two or three sentences is plenty.",
     "Filler paragraph about PASI (P___ A___ S___ I___). What it does, and how these projects connect to it."
   ],
-  links: [
-    { label: "GitHub", href: "https://github.com/CosmicPrankster" },
-    { label: "Email",  href: "mailto:you@example.com" }
-  ]
+  email: "you@example.com"
 };
 
 /* --------------------------------------------------------------------------
