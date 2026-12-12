@@ -1,28 +1,24 @@
-/* Builds an interactive constellation of image cards inside `root`.
-   - Cards float gently and shift with the cursor (parallax by depth).
-   - Lines join them like a star chart (minimum spanning tree + a few extras),
-     drawn in when the section scrolls into view.
-   - Hover/focus brings a card to the front, dims the rest, lights up its
-     lines and sends pulses of light along them. */
+/* A loose cluster of image cards. The constellation only appears through
+   interaction:
+   - move the cursor near cards and faint lines start joining the ones
+     around it, with small star points where the lines meet each card;
+   - hover a card and it comes to the front, the whole figure surfaces
+     faintly, and its own links light up with pulses running along them;
+   - move away and it all fades back to just images. */
 
 function buildConstellation(root, items, opts) {
   const kind = opts.kind; // "active" | "discontinued"
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouch = matchMedia("(hover: none)").matches;
 
-  const canvas = document.createElement("canvas");
-  canvas.className = "constellation-lines";
-  root.appendChild(canvas);
-  const ctx = canvas.getContext("2d");
-
-  /* ---- layout: use given x/y (%), otherwise scatter -------------------- */
+  /* ---- layout: given x/y (%), otherwise scattered ---------------------- */
   const rand = seeded(hashStr(kind));
   const placed = [];
   items.forEach(p => {
     if (p.x != null && p.y != null) { placed.push({ x: p.x, y: p.y }); return; }
     let best, bestD = -1;
     for (let t = 0; t < 40; t++) {
-      const c = { x: 12 + rand() * 76, y: 15 + rand() * 70 };
+      const c = { x: 15 + rand() * 70, y: 18 + rand() * 64 };
       const d = Math.min(...placed.map(q => Math.hypot(q.x - c.x, q.y - c.y)), 999);
       if (d > bestD) { bestD = d; best = c; }
     }
@@ -41,44 +37,38 @@ function buildConstellation(root, items, opts) {
       : `${p.title} (discontinued): ${p.reason || ""}`);
 
     const img = p.image || placeholderImage(p.title, { mono: kind === "discontinued", noLabel: true });
-    const size = Math.round(170 + r() * 60);
-    const rot = (r() * 12 - 6).toFixed(1);
-    el.style.setProperty("--size", size + "px");
-    el.style.setProperty("--rot", rot + "deg");
-    el.style.setProperty("--delay", (i * 90) + "ms");
+    el.style.setProperty("--size", Math.round(140 + r() * 45) + "px");
+    el.style.setProperty("--rot", (r() * 12 - 6).toFixed(1) + "deg");
+    el.style.setProperty("--delay", (i * 70) + "ms");
 
     el.innerHTML = `
-      <span class="star" aria-hidden="true"></span>
       <figure class="card">
         <img src="${img}" alt="" loading="lazy" draggable="false">
         <figcaption>
           <strong>${p.title}</strong>
-          ${kind === "active"
-            ? `<span>${p.summary || ""}</span>${p.status ? `<em class="pill">${p.status}</em>` : ""}`
-            : ""}
+          ${kind === "active" ? `<span>${p.summary || ""}</span>` : ""}
         </figcaption>
       </figure>
-      <span class="label" aria-hidden="true">${p.title}</span>
       ${kind === "discontinued" ? `<span class="reason" role="tooltip">${p.reason || ""}</span>` : ""}`;
     root.appendChild(el);
 
     return {
-      el, data: p,
-      px: placed[i].x, py: placed[i].y,
-      depth: 0.4 + r() * 0.8,
-      phase: r() * Math.PI * 2,
-      amp: 4 + r() * 6,
-      x: 0, y: 0
+      el, px: placed[i].x, py: placed[i].y,
+      depth: 0.4 + r() * 0.8, phase: r() * Math.PI * 2, amp: 3 + r() * 4,
+      x: 0, y: 0, size: 0, scale: 1, glow: 0
     };
   });
 
-  /* ---- edges: MST (Prim) + nearest extra links ------------------------- */
+  const canvas = document.createElement("canvas");
+  canvas.className = "constellation-lines";
+  root.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+
+  /* ---- edges: MST (Prim) + a few short extras -------------------------- */
   const edges = [];
-  const key = (a, b) => (a < b ? a + "-" + b : b + "-" + a);
-  const has = new Set();
   const dist = (a, b) => Math.hypot(nodes[a].px - nodes[b].px, nodes[a].py - nodes[b].py);
   if (nodes.length > 1) {
-    const inTree = new Set([0]);
+    const inTree = new Set([0]), has = new Set();
     while (inTree.size < nodes.length) {
       let best = null;
       inTree.forEach(a => nodes.forEach((_, b) => {
@@ -86,16 +76,15 @@ function buildConstellation(root, items, opts) {
         const d = dist(a, b);
         if (!best || d < best.d) best = { a, b, d };
       }));
-      inTree.add(best.b);
-      edges.push([best.a, best.b]); has.add(key(best.a, best.b));
+      inTree.add(best.b); has.add(best.a + "-" + best.b); has.add(best.b + "-" + best.a);
+      edges.push({ a: best.a, b: best.b, alpha: 0 });
     }
-    // a couple of extra short links so it reads as a shape, not a tree
     const extras = [];
     nodes.forEach((_, a) => nodes.forEach((_, b) => {
-      if (a < b && !has.has(key(a, b))) extras.push({ a, b, d: dist(a, b) });
+      if (a < b && !has.has(a + "-" + b)) extras.push({ a, b, d: dist(a, b) });
     }));
-    extras.sort((p, q) => p.d - q.d).slice(0, Math.max(1, Math.floor(nodes.length / 3)))
-      .forEach(e => edges.push([e.a, e.b]));
+    extras.sort((p, q) => p.d - q.d).slice(0, Math.floor(nodes.length / 3))
+      .forEach(e => edges.push({ a: e.a, b: e.b, alpha: 0 }));
   }
 
   /* ---- interaction ----------------------------------------------------- */
@@ -107,9 +96,9 @@ function buildConstellation(root, items, opts) {
     root.classList.toggle("has-focus", i >= 0);
     nodes.forEach((n, j) => n.el.classList.toggle("is-focus", j === i));
     if (i >= 0 && !reduce) {
-      edges.forEach(([a, b]) => {
-        if (a === i) pulses.push({ from: a, to: b, t: 0 });
-        else if (b === i) pulses.push({ from: b, to: a, t: 0 });
+      edges.forEach(e => {
+        if (e.a === i) pulses.push({ from: e.a, to: e.b, t: 0 });
+        else if (e.b === i) pulses.push({ from: e.b, to: e.a, t: 0 });
       });
     }
   }
@@ -118,7 +107,7 @@ function buildConstellation(root, items, opts) {
     n.el.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") setFocus(-1); });
     n.el.addEventListener("focus", () => setFocus(i));
     n.el.addEventListener("blur", () => setFocus(-1));
-    // Touch: first tap reveals the card (and reason), second tap opens it.
+    // Touch: first tap brings the card forward, second tap opens it.
     // (Checked at pointerdown, because focus fires before click on tap.)
     let wasFocused = false, touched = false;
     n.el.addEventListener("pointerdown", e => {
@@ -134,81 +123,115 @@ function buildConstellation(root, items, opts) {
     if (e.pointerType === "touch" && !e.target.closest?.(".node")) setFocus(-1);
   });
 
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  // cursor, in container pixels; null when outside
+  let cursor = null;
+  const par = { x: 0, y: 0, tx: 0, ty: 0 };
   root.addEventListener("pointermove", e => {
     const r = root.getBoundingClientRect();
-    mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-    mouse.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    cursor = { x: e.clientX - r.left, y: e.clientY - r.top };
+    par.tx = (cursor.x / r.width - 0.5) * 2;
+    par.ty = (cursor.y / r.height - 0.5) * 2;
   });
-  root.addEventListener("pointerleave", () => { mouse.tx = mouse.ty = 0; });
+  root.addEventListener("pointerleave", () => { cursor = null; par.tx = par.ty = 0; });
 
-  /* draw-in when visible */
-  let reveal = reduce ? 1 : 0, revealing = reduce;
   new IntersectionObserver((ents, obs) => {
-    if (ents[0].isIntersecting) { revealing = true; root.classList.add("is-visible"); obs.disconnect(); }
-  }, { threshold: 0.25 }).observe(root);
+    if (ents[0].isIntersecting) { root.classList.add("is-visible"); obs.disconnect(); }
+  }, { threshold: 0.2 }).observe(root);
 
-  /* ---- render loop ----------------------------------------------------- */
+  /* ---- sizing ---------------------------------------------------------- */
   let W, H, dpr;
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = root.clientWidth; H = root.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    nodes.forEach(n => { n.size = parseFloat(getComputedStyle(n.el).getPropertyValue("--size")) || 180; });
   }
   addEventListener("resize", resize);
   resize();
 
-  const lineRGB = kind === "active" ? "150,190,255" : "170,170,185";
-  let t0 = performance.now();
+  /* distance from a card's centre to its edge along direction (dx, dy) */
+  function edgeDist(n, dx, dy) {
+    const w = n.size * n.scale / 2, h = n.size * (2 / 3) * n.scale / 2;
+    const ax = Math.abs(dx) || 1e-6, ay = Math.abs(dy) || 1e-6;
+    return Math.min(w / ax, h / ay);
+  }
 
+  const RGB = kind === "active" ? "190,210,255" : "185,185,195";
+  const NEAR = 260; // px: how far the cursor "reaches" into the cluster
+
+  function star(x, y, a, big) {
+    const r = big ? 7 : 5;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(255,255,255,${a})`);
+    g.addColorStop(0.35, `rgba(${RGB},${a * 0.6})`);
+    g.addColorStop(1, `rgba(${RGB},0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /* ---- render loop ----------------------------------------------------- */
+  const t0 = performance.now();
   function frame(now) {
     const t = (now - t0) / 1000;
-    mouse.x += (mouse.tx - mouse.x) * 0.06;
-    mouse.y += (mouse.ty - mouse.y) * 0.06;
-    if (revealing && reveal < 1) reveal = Math.min(1, reveal + 0.012);
+    par.x += (par.tx - par.x) * 0.05;
+    par.y += (par.ty - par.y) * 0.05;
 
-    nodes.forEach(n => {
+    nodes.forEach((n, i) => {
       const fx = reduce ? 0 : Math.sin(t * 0.5 + n.phase) * n.amp;
       const fy = reduce ? 0 : Math.cos(t * 0.4 + n.phase * 1.3) * n.amp;
-      n.x = (n.px / 100) * W + fx - mouse.x * n.depth * 22;
-      n.y = (n.py / 100) * H + fy - mouse.y * n.depth * 22;
+      n.x = (n.px / 100) * W + fx - par.x * n.depth * 16;
+      n.y = (n.py / 100) * H + fy - par.y * n.depth * 16;
       n.el.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0)`;
+      // track the CSS scale so lines meet the card edges
+      const target = focus === i ? 1.5 : focus >= 0 ? 0.92 : 1;
+      n.scale += (target - n.scale) * 0.14;
     });
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.lineCap = "round";
 
-    edges.forEach(([a, b], k) => {
-      const A = nodes[a], B = nodes[b];
-      // staggered draw-in per edge
-      const p = Math.max(0, Math.min(1, reveal * (edges.length + 2) - k * 0.8));
-      if (p <= 0) return;
-      const lit = focus >= 0 && (a === focus || b === focus);
-      const dim = focus >= 0 && !lit;
-      const x2 = A.x + (B.x - A.x) * p, y2 = A.y + (B.y - A.y) * p;
-      ctx.strokeStyle = `rgba(${lineRGB},${lit ? 0.9 : dim ? 0.12 : 0.35})`;
-      ctx.lineWidth = lit ? 1.6 : 1;
-      ctx.shadowColor = lit ? `rgba(${lineRGB},0.9)` : "transparent";
-      ctx.shadowBlur = lit ? 10 : 0;
-      ctx.setLineDash(kind === "discontinued" ? [3, 6] : []);
-      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(x2, y2); ctx.stroke();
-    });
-    ctx.setLineDash([]);
+    for (const e of edges) {
+      const A = nodes[e.a], B = nodes[e.b];
+      const lit = focus >= 0 && (e.a === focus || e.b === focus);
+      let target = 0;
+      if (focus >= 0) target = lit ? 0.95 : 0.18;               // whole figure surfaces
+      else if (cursor) {                                         // local reveal near cursor
+        const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+        target = Math.max(0, 1 - Math.hypot(mx - cursor.x, my - cursor.y) / NEAR) * 0.6;
+      }
+      e.alpha += (target - e.alpha) * (target > e.alpha ? 0.12 : 0.06);
+      if (e.alpha < 0.01) continue;
 
-    // light pulses along lit edges
+      const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len;
+      const ra = edgeDist(A, ux, uy), rb = edgeDist(B, ux, uy);
+      const sx = A.x + ux * ra, sy = A.y + uy * ra;
+      const ex = B.x - ux * rb, ey = B.y - uy * rb;
+      const gap = len - ra - rb;
+
+      if (gap > 4) {
+        ctx.strokeStyle = `rgba(${RGB},${e.alpha})`;
+        ctx.lineWidth = lit ? 1.4 : 1;
+        ctx.setLineDash(kind === "discontinued" ? [3, 5] : []);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      star(sx, sy, e.alpha, lit && e.a === focus);
+      star(ex, ey, e.alpha, lit && e.b === focus);
+    }
+
+    // pulses travel outward from the focused card
     for (let k = pulses.length - 1; k >= 0; k--) {
-      const pl = pulses[k];
-      pl.t += 0.025;
-      if (pl.t >= 1 || focus < 0) { pulses.splice(k, 1); continue; }
-      const A = nodes[pl.from], B = nodes[pl.to];
-      const x = A.x + (B.x - A.x) * pl.t, y = A.y + (B.y - A.y) * pl.t;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, 10);
-      g.addColorStop(0, `rgba(255,255,255,${1 - pl.t})`);
-      g.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = g; ctx.shadowBlur = 0;
-      ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+      const p = pulses[k];
+      p.t += 0.022;
+      if (p.t >= 1 || focus < 0) { pulses.splice(k, 1); continue; }
+      const A = nodes[p.from], B = nodes[p.to];
+      const x = A.x + (B.x - A.x) * p.t, y = A.y + (B.y - A.y) * p.t;
+      // only visible in the gap between the two cards
+      const inA = Math.abs(x - A.x) < A.size * A.scale / 2 && Math.abs(y - A.y) < A.size * A.scale / 3;
+      const inB = Math.abs(x - B.x) < B.size * B.scale / 2 && Math.abs(y - B.y) < B.size * B.scale / 3;
+      if (!inA && !inB) star(x, y, 1 - p.t * 0.6, true);
     }
     requestAnimationFrame(frame);
   }

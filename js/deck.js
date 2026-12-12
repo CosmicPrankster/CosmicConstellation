@@ -2,8 +2,6 @@
    Navigate with ← → / space / PageUp PageDown / Home End, the buttons,
    the dots, or by swiping. Esc goes back to the constellation. */
 (function () {
-  startStarfield(document.getElementById("starfield"));
-
   const id = new URLSearchParams(location.search).get("p");
   const project = window.ACTIVE.find(p => p.id === id);
   const stage = document.getElementById("stage");
@@ -17,14 +15,12 @@
   }
 
   document.title = `${project.title} — ${window.SITE.name}`;
-  document.getElementById("deck-title").textContent = project.title;
 
   const img = (src, label) => `<img src="${esc(src || placeholderImage(label))}" alt="">`;
 
   const renderers = {
     title: s => `<div class="slide-inner layout-title">
-        <div><p class="eyebrow">${esc(project.status || "Project")}</p>
-        <h1>${esc(s.title)}</h1><p class="lead">${esc(s.subtitle)}</p></div>
+        <div><h1>${esc(s.title)}</h1><p class="lead">${esc(s.subtitle)}</p></div>
         <div class="media">${img(s.image, s.title)}</div></div>`,
     split: s => `<div class="slide-inner layout-split">
         <div><h2>${esc(s.heading)}</h2>
@@ -44,7 +40,7 @@
         <h2>${esc(s.heading)}</h2><p class="lead">${esc(s.text)}</p>
         <div class="end-links">${(s.links || []).map(l =>
           `<a class="btn" href="${esc(l.href)}">${esc(l.label)}</a>`).join("")}
-          <a class="btn btn-ghost" href="index.html#active">Back to constellation</a></div></div>`
+          <a class="btn btn-ghost" href="index.html#active">Back</a></div></div>`
   };
 
   const slides = project.slides.map((s, i) => {

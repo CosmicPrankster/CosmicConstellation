@@ -1,9 +1,13 @@
 # Cosmic Constellation
 
-A portfolio site: an About section (you + PASI), then two "constellations" of projects.
+A portfolio site: a short About section (you + PASI), then two loose clusters of project images.
+At rest they're just images. The constellation only appears through interaction:
 
-- **Active**: ongoing concepts and ideas. Hover to bring a card forward and light up its lines. Click to open its slide deck.
-- **Discontinued**: greyed-out "dead stars". Hover to flash the reason it was dropped.
+- move the cursor near the cards and lines start joining the ones around it;
+- hover a card: it comes forward, the whole figure surfaces faintly and its own links light up.
+
+- **Active** (top cluster): ongoing concepts and ideas. Click one to open its slide deck.
+- **Discontinued** (bottom cluster, greyed out): hover to flash the reason it was dropped.
 
 It's plain HTML, CSS and JS with no build step, so it works on GitHub Pages as is.
 
@@ -13,7 +17,7 @@ Almost everything lives in **`js/content.js`**:
 
 | What | Where |
 |---|---|
-| Name, tagline, about text, PASI, links | `SITE` |
+| Name, about text, links | `SITE` |
 | Your photo | drop it in `assets/`, set `SITE.portrait` |
 | Active projects + their slide decks | `ACTIVE` |
 | Discontinued projects + reasons | `DISCONTINUED` |
@@ -35,7 +39,7 @@ deck.html           slide deck (one page for all projects)
 css/style.css       main styles + theme variables
 css/deck.css        deck styles
 js/content.js       ← your content
-js/shared.js        starfield background + placeholder images
+js/shared.js        placeholder images
 js/constellation.js the interactive constellation
 js/main.js          main page wiring
 js/deck.js          deck navigation (arrows / space / swipe / dots / Esc)
