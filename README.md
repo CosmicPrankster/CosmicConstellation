@@ -46,6 +46,8 @@ with an unprocessed / processed switch), **learnings** (numbered carousel) or
 
 ```
 index.html             main page (about · active · discontinued)
+build.py               writes the text into index.html + llms.txt (readable without JavaScript)
+llms.txt               all the site's text in one Markdown file (generated)
 project.html           project page (one page for all projects)
 text/                  all the words (JSON, plus .txt card backs)
 fonts/                 Bifur, the title font
@@ -59,6 +61,22 @@ js/constellation.js    the interactive project clusters
 js/main.js             main page wiring
 js/project.js          project page: carousels, audio player, flip cards
 ```
+
+## Readable without JavaScript
+
+The page builds itself in the browser, so `build.py` also writes the same words
+straight into `index.html` (title, description, link-preview tags, the about text
+and a plain list of every project), plus `llms.txt`: all the site's text as one
+Markdown file. That's what link previews, search engines and AI agents read.
+
+After changing anything in `text/`, run this (then commit both files):
+
+```bash
+python3 build.py
+```
+
+If you skip it, the site itself still shows your new text; only the copy that
+previews and agents read stays behind.
 
 ## Local preview
 

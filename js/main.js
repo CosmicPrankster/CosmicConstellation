@@ -5,9 +5,11 @@
   let content;
   try { content = await loadContent(); }
   catch (err) {
-    document.querySelector("main").innerHTML = `<p class="load-error">Couldn't load the text files.
-      Open the site through a web server (GitHub Pages, or <code>python3 -m http.server</code>),
-      not straight from the file.</p>`;
+    // keep the plain copy of the text that build.py wrote into the page, and say why
+    document.documentElement.classList.remove("js");
+    document.querySelector("main").insertAdjacentHTML("afterbegin", `<p class="load-error">Couldn't load the text files,
+      so this is the plain version. Open the site through a web server (GitHub Pages, or
+      <code>python3 -m http.server</code>), not straight from the file.</p>`);
     console.error(err);
     return;
   }
@@ -44,7 +46,8 @@
   show();
 
   const body = document.getElementById("about-body");
-  S.about.forEach(t => { const p = document.createElement("p"); p.textContent = t; body.appendChild(p); });
+  body.textContent = ""; // replace the copy build.py wrote into the HTML
+  S.about.forEach(t => { const p = document.createElement("p"); p.innerHTML = richText(t); body.appendChild(p); });
 
   const email = document.getElementById("email");
   email.href = "mailto:" + S.email;
@@ -74,6 +77,8 @@
       p.flip = await loadFlipText(file, p.title);
     }))));
 
+  // the plain project list build.py wrote into the HTML (for readers without JavaScript)
+  document.querySelectorAll(".static-list").forEach(el => el.remove());
   buildConstellation(document.getElementById("constellation-active"), active, { kind: "active" });
   buildConstellation(document.getElementById("constellation-discontinued"), discontinued, { kind: "discontinued" });
 })();
