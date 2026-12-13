@@ -165,7 +165,7 @@ body[data-section="discontinued"] .aquilolamna {
 .card {
   position: absolute; left: 0; top: 0; margin: 0;
   width: var(--size); aspect-ratio: 3 / 2;
-  border-radius: 10px; overflow: hidden; cursor: pointer;
+  border-radius: 2px; overflow: hidden; cursor: pointer;
   background: #151518;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
   transform: translate(-50%, -50%) rotate(var(--rot)) scale(.85);
@@ -218,7 +218,7 @@ body[data-section="discontinued"] .aquilolamna {
 }
 .node.is-flipped .flip-inner { transform: rotateY(180deg); }
 .flip-face {
-  position: absolute; inset: 0; border-radius: 10px; overflow: hidden;
+  position: absolute; inset: 0; border-radius: 2px; overflow: hidden;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
   background: #151518; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
 }
