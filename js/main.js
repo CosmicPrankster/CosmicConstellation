@@ -18,9 +18,28 @@
     if (v != null) el.textContent = v;
   });
   document.title = S.name;
-  const portrait = document.getElementById("portrait");
-  portrait.src = S.portrait;
-  portrait.alt = `Portrait of ${S.name}`;
+  // about photos: a small stack; click (or wait) to bring the next to the front
+  const photos = S.photos || (S.portrait ? [S.portrait] : []);
+  const stack = document.getElementById("photos");
+  const cards = photos.map((src, i) => {
+    const c = document.createElement("span");
+    c.className = "photo";
+    c.innerHTML = imgTag(src, S.name, { noLabel: true });
+    c.querySelector("img").alt = i === 0 ? `Photo of ${S.name}` : "";
+    stack.appendChild(c);
+    return c;
+  });
+  let top = 0, timer;
+  const show = () => cards.forEach((c, i) => {
+    const o = (i - top + cards.length) % cards.length;
+    c.dataset.pos = o <= 2 ? String(o) : "hidden";
+  });
+  const nextPhoto = () => { top = (top + 1) % cards.length; show(); };
+  const auto = () => { clearInterval(timer); if (cards.length > 1) timer = setInterval(nextPhoto, 5000); };
+  stack.addEventListener("click", () => { nextPhoto(); auto(); });
+  if (cards.length < 2) stack.disabled = true;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) auto();
+  show();
 
   const body = document.getElementById("about-body");
   S.about.forEach(t => { const p = document.createElement("p"); p.textContent = t; body.appendChild(p); });

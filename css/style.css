@@ -40,7 +40,7 @@ main { position: relative; z-index: 1; }
   left: 50%; top: 50%;
   width: min(1200px, 120vw); height: auto; aspect-ratio: 900 / 660;
   transform: translate(-50%, -50%) rotate(-14deg);
-  opacity: .5;
+  opacity: .35;
   transition: opacity 1s ease, transform 1.4s var(--ease-out);
 }
 body[data-section="active"] .aquilolamna,
@@ -64,11 +64,27 @@ body[data-section="discontinued"] .aquilolamna {
 
 /* ---- about ------------------------------------------------------------- */
 .about {
-  display: grid; grid-template-columns: 200px minmax(0, 520px);
+  display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 560px);
   gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; align-content: center; justify-content: center;
   padding: 3rem clamp(1.25rem, 5vw, 4rem);
 }
-#portrait { width: 200px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+/* stacked about photos (same stacking as the project carousels) */
+.photos {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  padding: 0; border: 0; background: none; cursor: pointer; color: inherit;
+}
+.photos:disabled { cursor: default; }
+.photos:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
+.photo {
+  position: absolute; inset: 0; border-radius: 10px; overflow: hidden; background: #151518;
+  box-shadow: 0 12px 30px rgba(0,0,0,.45);
+  transition: transform .5s var(--ease-out), opacity .5s ease;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.photo[data-pos="0"] { transform: none; z-index: 5; }
+.photo[data-pos="1"] { transform: translate(12px, -9px) rotate(2deg) scale(.97); z-index: 4; opacity: .8; }
+.photo[data-pos="2"] { transform: translate(22px, -18px) rotate(4deg) scale(.94); z-index: 3; opacity: .5; }
+.photo[data-pos="hidden"] { transform: translate(32px, -26px) rotate(6deg) scale(.9); z-index: 1; opacity: 0; }
 .about h1 {
   font-family: var(--font-display); font-weight: 700;
   font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.05; margin: 0 0 .9rem;
@@ -193,7 +209,8 @@ body[data-section="discontinued"] .aquilolamna {
 @media (max-width: 760px) {
   html { scroll-snap-type: y proximity; }
   .about { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  #portrait { width: 150px; }
+  #about-body { text-align: left; }
+  .photos { width: min(78vw, 320px); }
   .constellation { min-height: 520px; }
   .node { --size: 120px !important; }
   .reason { top: calc(var(--size) * .58); white-space: normal; width: 60vw; text-align: center; }

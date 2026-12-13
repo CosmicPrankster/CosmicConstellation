@@ -15,7 +15,7 @@ text/
 | Field | What it is |
 |---|---|
 | `name` | Your name (the about heading and the browser tab) |
-| `portrait` | Path to your photo, e.g. `images/about/portrait.jpg` |
+| `photos` | Your photos, shown as a stack you can click through, e.g. `images/about/web/about_1.jpg` |
 | `about` | A list of paragraphs about you and PASI |
 | `email` | The one contact link |
 
