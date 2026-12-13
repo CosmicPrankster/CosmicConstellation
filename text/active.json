@@ -1,217 +1,44 @@
 [
   {
-    "id": "project-alpha",
-    "title": "Project Alpha",
-    "summary": "One-line summary of the idea.",
+    "id": "reef-recon",
+    "title": "Reef-Recon",
+    "summary": "Listening to the reef with a diver-worn hydrophone.",
     "x": 12,
-    "y": 45,
-    "slides": [
-      {
-        "type": "title",
-        "title": "Project Alpha",
-        "subtitle": "A one-line pitch for this concept goes here."
-      },
-      {
-        "type": "split",
-        "heading": "The problem",
-        "bullets": [
-          "Filler point one",
-          "Filler point two",
-          "Filler point three"
-        ]
-      },
-      {
-        "type": "split",
-        "heading": "The idea",
-        "bullets": [
-          "What it does",
-          "Who it's for",
-          "Why now"
-        ]
-      },
-      {
-        "type": "stats",
-        "heading": "By the numbers",
-        "stats": [
-          {
-            "value": "00",
-            "label": "Filler metric"
-          },
-          {
-            "value": "0×",
-            "label": "Filler metric"
-          },
-          {
-            "value": "$0",
-            "label": "Filler metric"
-          }
-        ]
-      },
-      {
-        "type": "statement",
-        "text": "A big, quotable sentence that sums up the vision.",
-        "attribution": "Your Name"
-      },
-      {
-        "type": "end",
-        "heading": "Next steps",
-        "text": "What you're working on now and what you need.",
-        "links": [
-          {
-            "label": "Get in touch",
-            "href": "mailto:you@example.com"
-          }
-        ]
-      }
-    ]
+    "y": 45
   },
   {
     "id": "project-beta",
     "title": "Project Beta",
     "summary": "One-line summary of the idea.",
     "x": 33,
-    "y": 18,
-    "slides": [
-      {
-        "type": "title",
-        "title": "Project Beta",
-        "subtitle": "Filler pitch line."
-      },
-      {
-        "type": "split",
-        "heading": "Overview",
-        "bullets": [
-          "Filler",
-          "Filler",
-          "Filler"
-        ]
-      },
-      {
-        "type": "image",
-        "caption": "A screenshot or render goes here."
-      },
-      {
-        "type": "end",
-        "heading": "Thanks",
-        "text": "Filler closing line.",
-        "links": []
-      }
-    ]
+    "y": 18
   },
   {
     "id": "project-gamma",
     "title": "Project Gamma",
     "summary": "One-line summary of the idea.",
     "x": 52,
-    "y": 54,
-    "slides": [
-      {
-        "type": "title",
-        "title": "Project Gamma",
-        "subtitle": "Filler pitch line."
-      },
-      {
-        "type": "split",
-        "heading": "Overview",
-        "bullets": [
-          "Filler",
-          "Filler",
-          "Filler"
-        ]
-      },
-      {
-        "type": "end",
-        "heading": "Thanks",
-        "text": "Filler closing line.",
-        "links": []
-      }
-    ]
+    "y": 54
   },
   {
     "id": "project-delta",
     "title": "Project Delta",
     "summary": "One-line summary of the idea.",
     "x": 82,
-    "y": 24,
-    "slides": [
-      {
-        "type": "title",
-        "title": "Project Delta",
-        "subtitle": "Filler pitch line."
-      },
-      {
-        "type": "split",
-        "heading": "Overview",
-        "bullets": [
-          "Filler",
-          "Filler",
-          "Filler"
-        ]
-      },
-      {
-        "type": "end",
-        "heading": "Thanks",
-        "text": "Filler closing line.",
-        "links": []
-      }
-    ]
+    "y": 24
   },
   {
     "id": "project-epsilon",
     "title": "Project Epsilon",
     "summary": "One-line summary of the idea.",
     "x": 27,
-    "y": 84,
-    "slides": [
-      {
-        "type": "title",
-        "title": "Project Epsilon",
-        "subtitle": "Filler pitch line."
-      },
-      {
-        "type": "split",
-        "heading": "Overview",
-        "bullets": [
-          "Filler",
-          "Filler",
-          "Filler"
-        ]
-      },
-      {
-        "type": "end",
-        "heading": "Thanks",
-        "text": "Filler closing line.",
-        "links": []
-      }
-    ]
+    "y": 84
   },
   {
     "id": "project-zeta",
     "title": "Project Zeta",
     "summary": "One-line summary of the idea.",
     "x": 74,
-    "y": 82,
-    "slides": [
-      {
-        "type": "title",
-        "title": "Project Zeta",
-        "subtitle": "Filler pitch line."
-      },
-      {
-        "type": "split",
-        "heading": "Overview",
-        "bullets": [
-          "Filler",
-          "Filler",
-          "Filler"
-        ]
-      },
-      {
-        "type": "end",
-        "heading": "Thanks",
-        "text": "Filler closing line.",
-        "links": []
-      }
-    ]
+    "y": 82
   }
 ]

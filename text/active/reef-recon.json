@@ -1,0 +1,202 @@
+{
+  "title": "Reef-Recon",
+  "theme": {
+    "bg": "#060d16",
+    "surface": "#0d1a2b",
+    "border": "#16293f",
+    "track": "#1f3a56",
+    "text": "#eef6fb",
+    "muted": "#7fa3bd",
+    "accent": "#f2c879",
+    "accent2": "#8fd0ec",
+    "light": "#d8eef8",
+    "texture": "bg-texture.svg",
+    "font": "system"
+  },
+  "screens": [
+    {
+      "type": "media",
+      "heading": "Field Documentation",
+      "items": [
+        {
+          "type": "youtube",
+          "id": "3t6m89hcHHs",
+          "caption": "Setup took 2 minutes"
+        },
+        {
+          "type": "youtube",
+          "id": "MEL-LG_AfUs",
+          "caption": "Placement was not uncomfortable although felt precarious and adds to overall kit."
+        },
+        {
+          "type": "image",
+          "src": "field/setup_img.png",
+          "caption": "All in all, prep took 10 minutes before a dive."
+        },
+        {
+          "type": "youtube",
+          "id": "PABKH-Q1FBA",
+          "caption": "Entry felt precarious with hydrophone having to be held against chest"
+        },
+        {
+          "type": "youtube",
+          "id": "pwnLMFz5wsc",
+          "caption": "Kit was comfortable underwater not restricting movement. Adjusting volume was easy."
+        },
+        {
+          "type": "youtube",
+          "id": "CKBpUNACq8I",
+          "caption": "Cords hung low. Headphones played good sound level out."
+        },
+        {
+          "type": "youtube",
+          "id": "jc3KDV52DRo",
+          "caption": "Hydrophone was guided but this didn't produce discernible features for a non-expert."
+        },
+        {
+          "type": "youtube",
+          "id": "9Is2haUbggc",
+          "caption": "Prototype was also tested in a context closer to snorkelling"
+        }
+      ]
+    },
+    {
+      "type": "audio",
+      "heading": "Listening to the Reef",
+      "tracks": [
+        {
+          "caption": "Night Dive, Feeding Station @ Mafia Island, Tanzania.",
+          "unprocessed": {
+            "audio": "000006.mp3",
+            "spectrogram": "spectrograms/000006_spec.PNG"
+          },
+          "processed": {
+            "audio": "000006_bal.wav",
+            "spectrogram": "spectrograms/000006_bal_spec.PNG"
+          }
+        },
+        {
+          "caption": "Night Dive, Feeding Station @ Mafia Island, Tanzania.",
+          "unprocessed": {
+            "audio": "000010.mp3",
+            "spectrogram": "spectrograms/000010_spec.PNG"
+          },
+          "processed": {
+            "audio": "000010_bal.wav",
+            "spectrogram": "spectrograms/000010_bal_spec.PNG"
+          }
+        },
+        {
+          "caption": "Night Dive, Feeding Station @ Mafia Island, Tanzania.",
+          "unprocessed": {
+            "audio": "000011.mp3",
+            "spectrogram": "spectrograms/000011_spec.PNG"
+          },
+          "processed": {
+            "audio": "000011_bal.wav",
+            "spectrogram": "spectrograms/000011_bal_spec.PNG"
+          }
+        },
+        {
+          "caption": "Night Dive, Feeding Station @ Mafia Island, Tanzania.",
+          "unprocessed": {
+            "audio": "000015.mp3",
+            "spectrogram": "spectrograms/000015_spec.PNG"
+          },
+          "processed": {
+            "audio": "000015_bal.wav",
+            "spectrogram": "spectrograms/000015_bal_spec.PNG"
+          }
+        },
+        {
+          "caption": "Day dive.",
+          "unprocessed": {
+            "audio": "dayDive.mp3",
+            "spectrogram": "spectrograms/dayDive_spec.PNG"
+          }
+        },
+        {
+          "caption": "Snorkel test.",
+          "unprocessed": {
+            "audio": "snork.mp3",
+            "spectrogram": "spectrograms/snork_spec.PNG"
+          }
+        }
+      ]
+    },
+    {
+      "type": "learnings",
+      "heading": "Learnings",
+      "items": [
+        {
+          "image": "learnings/learning1.JPG",
+          "headline": "The diver is the loudest thing on the reef",
+          "body": "My own breathing was not overly dominant but definitely present. I only heard the reef between breaths, and any knock on the cable cut through everything."
+        },
+        {
+          "image": "learnings/learning2.JPG",
+          "headline": "Timing matters more than hardware",
+          "body": "The night dive at the feeding station was loud and properly engaging. Day dives and snorkels were way quieter and pretty fleeting. Also had great sound off (what I think was) a small feeding station at 1600 right off the shore, but didn't get it recorded."
+        },
+        {
+          "image": "learnings/learning3.JPG",
+          "headline": "People hear just noise until the sounds are explained",
+          "body": "Other divers were really into the idea, but I think mostly for the novelty. Without someone telling you what you're hearing, it's just noise."
+        },
+        {
+          "image": "learnings/learning4.png",
+          "headline": "The kit hid its own problems",
+          "body": "Turns out the hydrophone wasn't getting power, kit leaked. I don't have easy access to places where I can quick test some of this stuff (at the moment) and travelling to Tanzania each time is not feasible."
+        }
+      ]
+    },
+    {
+      "type": "systems",
+      "heading": "Systems",
+      "items": [
+        {
+          "title": "System 1 – Diver System",
+          "image": "systems/Diver_system_img.png",
+          "problem": "Divers spend hours on reefs and hear almost none of it.",
+          "bullets": [
+            "A single recreational diver uses and runs it themselves",
+            "Could be great for rebreathers (no bubbles)",
+            "Needs a quick pre-dive session so people know what they're listening to",
+            "Could affect breathing and attention, I'm applying for PADI foundation but is unlikely"
+          ],
+          "next": "better casing and battery system, and trying out two-hydrophone layouts",
+          "closingLabel": "Your thoughts",
+          "closing": "would scientific divers actually use a real-time rig to track down what's making a sound? What does it need to achieve for filmmakers or other potential groups?"
+        },
+        {
+          "title": "System 2 – Snorkeller System",
+          "image": "systems/Snorkeler_system_img.png",
+          "problem": "Most people on a reef trip never dive and are even less aware/able to access these soundscapes.",
+          "bullets": [
+            "Buoy with one hydrophone hung a couple of metres down, and 4+ headphones for a snorkel group",
+            "A great ecotourism activity, best at dusk"
+          ],
+          "next": "prototype in the new year, aiming for 3 paid pilot sessions by [month]",
+          "closingLabel": "Your thoughts",
+          "closing": "do you have any other visitor facing sites (not aquarium or SixSenses) that you might be able to make an introduction with?"
+        },
+        {
+          "title": "System 3 – Scientist System",
+          "image": "systems/scientist_system_img.jpeg",
+          "problem": "Most reef sounds come from animals no one's identified yet. You need to hear and see the source at the same time.",
+          "bullets": [
+            "Permanent listening station at a fixed spot",
+            "4 hydrophones to work out where sounds come from",
+            "Powered by a buoy at the surface?",
+            "Synced video so sounds can be matched to species and behaviour later?",
+            "Could sit at a restoration site to show what's coming back? Could incorporate the array into an artificial reef structure?",
+            "Could become familiar with a reef soundscape like your backyard"
+          ],
+          "next": "work out a pilot design and a site",
+          "closingLabel": "From you",
+          "closing": "would you be up for co-designing a pilot and going for funding together?"
+        }
+      ]
+    }
+  ]
+}

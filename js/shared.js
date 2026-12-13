@@ -37,6 +37,11 @@ function placeholderImage(label, opts = {}) {
 /* ---- content loading ----------------------------------------------------
    Text lives in /text/*.json, images in /images/<section>/<project-id>/.
    (Needs to be served over http — GitHub Pages or `python3 -m http.server`.) */
+async function loadJSON(path) {
+  const r = await fetch(path, { cache: "no-cache" });
+  if (!r.ok) throw new Error("Could not load " + path);
+  return r.json();
+}
 async function loadContent() {
   const get = f => fetch("text/" + f, { cache: "no-cache" }).then(r => {
     if (!r.ok) throw new Error("Could not load text/" + f);
@@ -47,12 +52,17 @@ async function loadContent() {
   return { site, active, discontinued };
 }
 
-/* Resolve a project image. A bare file name ("slide-2.jpg") is looked up in
-   the project's own folder; a path with a "/" is used as is; nothing at all
-   means the folder's cover.jpg. */
+/* Resolve a project file. Paths are relative to the project's own folder
+   (images/<section>/<id>/ or audio/<section>/<id>/), so "cover.jpg" or
+   "spectrograms/x.png" both work. Paths starting with images/, audio/,
+   / or http are used as they are. Nothing at all means cover.jpg. */
+function isSitePath(f) { return /^(images\/|audio\/|\/|https?:)/.test(f); }
 function projectImage(section, id, file) {
   if (!file) file = "cover.jpg";
-  return file.includes("/") ? file : `images/${section}/${id}/${file}`;
+  return isSitePath(file) ? file : `images/${section}/${id}/${file}`;
+}
+function projectAudio(section, id, file) {
+  return isSitePath(file) ? file : `audio/${section}/${id}/${file}`;
 }
 
 /* <img> markup that swaps in a generated placeholder if the file is missing. */

@@ -30,10 +30,10 @@ function buildConstellation(root, items, opts) {
     const r = seeded(hashStr(p.id));
     const el = document.createElement(kind === "active" ? "a" : "div");
     el.className = "node node--" + kind;
-    if (kind === "active") el.href = "deck.html?p=" + encodeURIComponent(p.id);
+    if (kind === "active") el.href = "project.html?p=" + encodeURIComponent(p.id);
     else el.tabIndex = 0;
     el.setAttribute("aria-label", kind === "active"
-      ? `${p.title}: ${p.summary || ""} — open slide deck`
+      ? `${p.title}: ${p.summary || ""} — open project`
       : `${p.title} (discontinued): ${p.reason || ""}`);
 
     const img = imgTag(projectImage(kind, p.id, p.image), p.title,
