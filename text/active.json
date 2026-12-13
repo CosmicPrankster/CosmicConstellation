@@ -18,6 +18,7 @@
     "id": "aquilo",
     "title": "Aquilo",
     "summary": "What if we could trigger eDNA samples through events and interactions?",
+    "flip": true,
     "x": 33,
     "y": 76
   },

@@ -1,0 +1,5 @@
+Who was there when this happened? Responding to events enables eDNA sampling’s potential which has previously been limited by eDNA’s capacity to get lost in both space and time.
+
+How do planktonic communities change as harmful algal blooms cycle? Can underwater acoustic triggers help identify who is making the noise? Can we capture the entire genome of elusive deep-water species caught on camera? What is a Cuvier Beaked Whale hunting and who is competing? Could a camera trap and air sampler combine to collect genetic data of rare species without a human present?
+
+A prototype was developed to try and answer some of these questions using an experiment.com grant. More details can be seen [here](https://experiment.com/projects/combining-edna-amp-biologging-technologies-to-capture-deep-sea-predatory-interactions-between-whales-amp-prey).

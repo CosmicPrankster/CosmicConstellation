@@ -60,7 +60,7 @@ function buildConstellation(root, items, opts) {
           <div class="flip-face flip-front">${img}${caption}</div>
           <div class="flip-face flip-back">
             <strong>${esc(flip.heading || p.title)}</strong>
-            ${[].concat(flip.text || []).map(t => `<p>${esc(t)}</p>`).join("")}
+            ${[].concat(flip.text || []).map(t => `<p>${richText(t)}</p>`).join("")}
           </div>
         </div>
       </figure>` : `<figure class="card">${img}${caption}</figure>`;
@@ -126,6 +126,13 @@ function buildConstellation(root, items, opts) {
   }
   function setFlipped(n, on) {
     if (!n.el.classList.contains("node--flip")) return;
+    if (on) {
+      // the back can be taller than the card: measure it, and shrink the
+      // enlarged card if it wouldn't otherwise fit the section's height
+      n.backH = Math.max(n.el.querySelector(".flip-back").offsetHeight, n.size * 2 / 3);
+      n.flipScale = Math.min(flipScale, (H - 24) / n.backH);
+      n.el.style.setProperty("--flip-scale", n.flipScale.toFixed(3));
+    }
     n.el.classList.toggle("is-flipped", on);
     n.el.setAttribute("aria-pressed", String(on));
   }
@@ -240,15 +247,19 @@ function buildConstellation(root, items, opts) {
     nodes.forEach((n, i) => {
       const fx = reduce ? 0 : Math.sin(t * 0.5 + n.phase) * n.amp;
       const fy = reduce ? 0 : Math.cos(t * 0.4 + n.phase * 1.3) * n.amp;
-      // keep the whole card on screen (at its current size) whatever the container size
-      const hw = Math.min(n.size * n.scale / 2 + 8, W / 2), hh = Math.min(n.size * n.scale / 3 + 8, H / 2);
+      // keep the whole card on screen (at its current size) whatever the container size;
+      // a flipped card's back may reach further down than the card itself
+      const flipped = n.el.classList.contains("is-flipped");
+      const hw = Math.min(n.size * n.scale / 2 + 8, W / 2);
+      const up = n.size / 3 * n.scale + 8;
+      const down = ((flipped ? n.backH : n.size * 2 / 3) - n.size / 3) * n.scale + 8;
       const bx = Math.min(Math.max((n.px / 100) * W, hw), W - hw);
-      const by = Math.min(Math.max((n.py / 100) * H, hh), H - hh);
+      const by = up + down > H ? up : Math.min(Math.max((n.py / 100) * H, up), H - down);
       n.x = bx + fx - par.x * n.depth * 16;
       n.y = by + fy - par.y * n.depth * 16;
       n.el.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0)`;
       // track the CSS scale so the figure sits just outside the card
-      const target = focus === i ? (n.el.classList.contains("is-flipped") ? flipScale : focusScale)
+      const target = focus === i ? (flipped ? n.flipScale : focusScale)
         : focus >= 0 ? 0.92 : 1;
       n.scale += (target - n.scale) * 0.14;
 

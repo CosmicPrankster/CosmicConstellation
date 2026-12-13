@@ -87,7 +87,9 @@ function createCarousel(container, items, onChange) {
   const prev = el("button", { class: "carousel-arrow", "aria-label": "Previous", text: "‹" });
   const next = el("button", { class: "carousel-arrow", "aria-label": "Next", text: "›" });
   const dots = items.map(() => el("span", { class: "carousel-dot" }));
-  container.appendChild(el("div", { class: "carousel-nav" }, [prev, el("div", { class: "carousel-dots" }, dots), next]));
+  // a single picture needs no arrows or dots
+  if (items.length > 1) container.appendChild(el("div", { class: "carousel-nav" }, [prev, el("div", { class: "carousel-dots" }, dots), next]));
+  else container.classList.add("carousel--single");
 
   let active = 0;
   const n = cards.length;
@@ -109,7 +111,7 @@ function createCarousel(container, items, onChange) {
   let startX = null;
   container.addEventListener("pointerdown", e => { startX = e.clientX; });
   container.addEventListener("pointerup", e => {
-    if (startX === null) return;
+    if (startX === null || n < 2) return;
     const dx = e.clientX - startX;
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
     startX = null;
@@ -128,7 +130,10 @@ function mediaScreen(s) {
   const carousel = el("div", { class: "carousel" });
   const caption = el("p", { class: "caption" });
   const credit = el("p", { class: "credit" });
-  inner.append(carousel, el("div", { class: "side-text" }, [el("h2", { class: "screen-heading", text: s.heading }), caption, credit]));
+  // optional text for the whole screen (stays put while the pictures change)
+  const body = [].concat(s.text || []).map(t => el("p", { class: "screen-text", html: richText(t) }));
+  inner.append(carousel, el("div", { class: "side-text" },
+    [el("h2", { class: "screen-heading", text: s.heading }), ...body, caption, credit]));
   section._init = () => createCarousel(carousel, s.items, item => {
     caption.textContent = item.caption || "";
     credit.textContent = item.credit ? "Photo: " + item.credit : "";

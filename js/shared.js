@@ -98,3 +98,9 @@ async function loadFlipText(path, title) {
     return { heading: title, text: ["More soon."] };
   }
 }
+
+/* Escape text, then turn [label](https://…) into a link that opens in a new tab. */
+function richText(t) {
+  return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    (_, label, url) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
+}

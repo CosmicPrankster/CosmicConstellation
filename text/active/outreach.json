@@ -15,18 +15,17 @@
   "screens": [
     {
       "type": "media",
-      "heading": "Aerodrome",
+      "heading": "Aerodrome Primary School - Bug Boxes",
+      "text": "Workshop with children from Aerodrome Primary School with a presentation on insects and why they matter, followed by an activity where the children built bug hotels in teams. In collaboration with Tori Simpson & [Kerry Lemon](https://www.kerrylemon.co.uk/).",
       "items": [
         {
           "type": "image",
           "src": "web/Engagement_Aerodrome1.jpg",
-          "caption": "Filler caption: what happened at this session.",
           "credit": "Emma Brown"
         },
         {
           "type": "image",
           "src": "web/Engagement_Aerodrome2.jpg",
-          "caption": "Filler caption for the second photo.",
           "credit": "Emma Brown"
         }
       ]
@@ -35,38 +34,120 @@
       "type": "media",
       "heading": "MODA",
       "reverse": true,
+      "text": "A series of workshops investigating how the residents of MODA, Hove can better connect with nature in their local area.",
       "items": [
         {
           "type": "image",
           "src": "web/Engagement_MODA1.jpg",
           "fit": "contain",
-          "caption": "Filler caption: what happened at MODA.",
           "credit": "Emma Brown"
         },
         {
           "type": "image",
           "src": "web/Engagement_MODA2.jpg",
           "fit": "contain",
-          "caption": "Filler caption.",
           "credit": "Emma Brown"
         },
         {
           "type": "image",
           "src": "web/Engagement_MODA3.jpg",
           "fit": "contain",
-          "caption": "Filler caption.",
           "credit": "Emma Brown"
         }
       ]
     },
     {
       "type": "media",
-      "heading": "Peru",
+      "heading": "ACCA - Climate Resilience Meeting 2025",
+      "text": "Gave a talk presenting SITE100 (a project I work with at the Natural History Museum, London). SITE100 is an ambitious project to document beetle phylogenies from 100 pristine sites across the globe.",
       "items": [
         {
           "type": "image",
-          "src": "web/Engagement_Peru.jpg",
-          "caption": "Filler caption: the talk in Peru."
+          "src": "web/Engagement_Peru.jpg"
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "heading": "NHM - Importance of Phylogenetics",
+      "reverse": true,
+      "text": "Gave a lecture to Master students at the Natural History Museum on the importance of phylogenetics for invertebrates and how they can be used in modern conservation strategies. Here is a preview of the presentation.",
+      "items": [
+        {
+          "type": "image",
+          "src": "site100_1.png",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "site100_2.png",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "site100_3.png",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "site100_4.png",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "heading": "Cetacean presentation",
+      "text": "Presented at the ECS conference in 2024 on eDNA Sampling Strategies. Here is a preview of the presentation.",
+      "items": [
+        {
+          "type": "image",
+          "src": "web/ecs_1.jpg",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "web/ecs_2.jpg",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "web/ecs_3.jpg",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "web/ecs_4.jpg",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "web/ecs_5.jpg",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "heading": "Avian Perspectives",
+      "reverse": true,
+      "text": "Worked with a partner, supervisors, and Master students in Fukuoka, Japan, to develop a design framework that enables practitioners to better design with other species. Also collaboratively developed tools and workshops using XR technologies continuing on from the original work, focusing on shifting designers' perspectives on animal perception and movement from their unique morphologies.",
+      "items": [
+        {
+          "type": "image",
+          "src": "birds_1.png"
+        },
+        {
+          "type": "image",
+          "src": "birds_2.png"
+        },
+        {
+          "type": "image",
+          "src": "birds_3.png"
+        },
+        {
+          "type": "image",
+          "src": "birds_4.png"
         }
       ]
     }

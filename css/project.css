@@ -114,7 +114,7 @@ html, body {
 .carousel-card {
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: 2px;
   overflow: hidden;
   background: var(--p-surface);
   border: 1px solid var(--p-border);
@@ -169,7 +169,7 @@ html, body {
   border: none;
   width: clamp(2.4rem, 1vw + 2rem, 3.2rem);
   height: clamp(2.4rem, 1vw + 2rem, 3.2rem);
-  border-radius: 50%;
+  border-radius: 2px;
   cursor: pointer;
   font-size: clamp(1.1rem, 0.5vw + 0.95rem, 1.5rem);
   display: flex;
@@ -210,7 +210,7 @@ html, body {
   gap: 1rem;
   background: var(--p-surface);
   border: 1px solid var(--p-border);
-  border-radius: 14px;
+  border-radius: 2px;
   padding: 1.1rem 1.35rem;
 }
 
@@ -220,7 +220,7 @@ html, body {
   border: none;
   width: clamp(2.6rem, 1.2vw + 2.1rem, 3.6rem);
   height: clamp(2.6rem, 1.2vw + 2.1rem, 3.6rem);
-  border-radius: 50%;
+  border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -238,7 +238,7 @@ html, body {
   flex: 1;
   height: 5px;
   background: var(--p-track);
-  border-radius: 3px;
+  border-radius: 2px;
   cursor: pointer;
 }
 
@@ -247,7 +247,7 @@ html, body {
   left: 0; top: 0; bottom: 0;
   width: 0%;
   background: var(--p-accent-2);
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .scrub-handle {
@@ -265,7 +265,7 @@ html, body {
   position: relative;
   background: var(--p-surface);
   border: 1px solid var(--p-border);
-  border-radius: 12px;
+  border-radius: 2px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   cursor: pointer;
@@ -313,7 +313,7 @@ html, body {
 .toggle {
   width: 54px;
   height: 28px;
-  border-radius: 14px;
+  border-radius: 2px;
   background: var(--p-border);
   border: 1px solid var(--p-track);
   position: relative;
@@ -327,7 +327,7 @@ html, body {
   left: 2px;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: 1px;
   background: var(--p-light);
   transition: transform 0.2s ease, background 0.2s ease;
 }
@@ -411,7 +411,7 @@ html, body {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 14px;
+  border-radius: 2px;
   overflow: hidden;
   border: 1px solid var(--p-border);
   background: var(--p-surface);
@@ -498,7 +498,7 @@ html, body {
   right: 1.5rem;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 50%;
+  border-radius: 2px;
   border: none;
   background: var(--p-surface);
   color: var(--p-light);
@@ -577,7 +577,7 @@ html, body {
   background: rgba(178, 58, 46, 0.18);
   border: 1px solid #b23a2e;
   color: #ffcec6;
-  border-radius: 10px;
+  border-radius: 2px;
   padding: 0.85rem 1rem;
   text-align: left;
   word-break: break-word;
@@ -615,3 +615,11 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* text for a whole screen, under its heading */
+.screen-text {
+  margin: 0 0 1rem; max-width: 36rem;
+  font-size: 1.05rem; line-height: 1.6; color: var(--p-text);
+}
+.screen-text a, .caption a { color: var(--p-accent); text-underline-offset: 3px; }
+.caption:empty { display: none; }

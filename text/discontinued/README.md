@@ -5,6 +5,7 @@ click it if its entry in `text/discontinued.json` has `"flip": true`.
 
 - One plain-text file per project, named after its `id`: `traces-edna.txt`.
 - Paragraphs are separated by a blank line.
+- Links: `[the words to click](https://example.com)`.
 - An optional first line starting with `# ` becomes the heading on the back
   (otherwise the project's title is used).
 

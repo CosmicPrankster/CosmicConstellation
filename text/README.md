@@ -57,6 +57,12 @@ File names inside a page are relative to the project's folders, so
 ] }
 ```
 The YouTube `id` is the part after `youtu.be/` in a share link.
+Optional on the screen: `"text": "A paragraph…"` (or a list of paragraphs) shown under the
+heading for the whole screen, while each picture's own `caption` changes underneath it.
+A screen with only one picture shows no arrows.
+
+**Links** work in screen text, captions and card-back `.txt` files: write
+`[the words to click](https://example.com)`.
 Optional on any item: `"credit": "Emma Brown"` shows "Photo: Emma Brown" under the caption,
 and `"fit": "contain"` shows the whole picture instead of filling the card (good for tall photos).
 
