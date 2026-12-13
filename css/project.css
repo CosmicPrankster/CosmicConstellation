@@ -34,6 +34,7 @@ html, body {
 }
 
 #scroll-container {
+  position: relative; z-index: 1;
   height: 100vh;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
@@ -623,3 +624,19 @@ a { color: inherit; }
 }
 .screen-text a, .caption a { color: var(--p-accent); text-underline-offset: 3px; }
 .caption:empty { display: none; }
+
+/* the same faint Aquilolamna constellation as behind the main page */
+.aquilolamna {
+  position: fixed; z-index: 0; pointer-events: none;
+  left: 50%; top: 50%;
+  width: min(1200px, 120vw); height: auto; aspect-ratio: 900 / 700;
+  transform: translate(-50%, -50%) rotate(-14deg) scale(1.08);
+  opacity: .1;
+}
+.aq-lines polyline { fill: none; stroke: #bcd0ff; stroke-width: .9; stroke-linejoin: round; }
+.aq-lines .aq-outline { opacity: .45; }
+.aq-lines .aq-spine { opacity: .2; stroke-dasharray: .004 .01; }
+.aq-stars circle { fill: #fff; filter: drop-shadow(0 0 3px #bcd0ff); }
+@media (max-width: 760px) {
+  .aquilolamna { width: 150vw; transform: translate(-50%, -50%) rotate(-60deg) scale(1.08); }
+}

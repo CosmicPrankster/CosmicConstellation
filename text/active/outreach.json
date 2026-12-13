@@ -1,10 +1,6 @@
 {
   "title": "Outreach",
   "theme": {
-    "bg": "#0b100c",
-    "surface": "#141c15",
-    "border": "#223026",
-    "track": "#2d4033",
     "text": "#f1f5ee",
     "muted": "#9db39f",
     "accent": "#e7c46a",
@@ -34,7 +30,7 @@
       "type": "media",
       "heading": "MODA",
       "reverse": true,
-      "text": "A series of workshops investigating how the residents of MODA, Hove can better connect with nature in their local area. In collaboration with [Kerry Lemon](https://www.kerrylemon.co.uk/).",
+      "text": "A series of workshops investigating how the residents of MODA, Hove can better connect with nature in their local area. In collaboration with Tori Simpson & [Kerry Lemon](https://www.kerrylemon.co.uk/).",
       "items": [
         {
           "type": "image",

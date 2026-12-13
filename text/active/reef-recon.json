@@ -1,16 +1,11 @@
 {
   "title": "Reef-Recon",
   "theme": {
-    "bg": "#060d16",
-    "surface": "#0d1a2b",
-    "border": "#16293f",
-    "track": "#1f3a56",
     "text": "#eef6fb",
     "muted": "#7fa3bd",
     "accent": "#f2c879",
     "accent2": "#8fd0ec",
     "light": "#d8eef8",
-    "texture": "bg-texture.svg",
     "font": "system"
   },
   "screens": [
