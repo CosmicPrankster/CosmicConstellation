@@ -71,22 +71,27 @@
       "items": [
         {
           "type": "image",
-          "src": "site100_1.png",
+          "src": "web/site100_1.jpg",
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "site100_2.png",
+          "src": "web/site100_2.jpg",
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "site100_3.png",
+          "src": "web/site100_3.jpg",
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "site100_4.png",
+          "src": "web/site100_4.jpg",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "web/site100_5.jpg",
           "fit": "contain"
         }
       ]
@@ -131,19 +136,28 @@
       "items": [
         {
           "type": "image",
-          "src": "birds_1.png"
+          "src": "web/birds_1.jpg",
+          "fit": "contain"
         },
         {
           "type": "image",
-          "src": "birds_2.png"
+          "src": "web/birds_2.jpg",
+          "fit": "contain"
         },
         {
           "type": "image",
-          "src": "birds_3.png"
+          "src": "web/birds_3.jpg",
+          "fit": "contain"
         },
         {
           "type": "image",
-          "src": "birds_4.png"
+          "src": "web/birds_4.jpg",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "web/birds_5.jpg",
+          "fit": "contain"
         }
       ]
     }
