@@ -190,6 +190,30 @@ body[data-section="discontinued"] .aquilolamna {
 .card figcaption span { color: #c4c4cc; }
 .node.is-focus figcaption { opacity: 1; transform: none; }
 
+/* flip cards (an active project with no page) */
+.card--flip { overflow: visible; background: none; box-shadow: none; perspective: 900px; }
+.flip-inner {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transition: transform .6s var(--ease-out);
+}
+.node.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; border-radius: 10px; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: #151518; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+.flip-back {
+  transform: rotateY(180deg);
+  display: flex; flex-direction: column; justify-content: center; gap: .35rem;
+  padding: .7rem .8rem; background: #17171c; border: 1px solid rgba(188, 208, 255, .25);
+  font-size: .58rem; line-height: 1.4; color: #c4c4cc;
+}
+.flip-back strong { font-family: var(--font-display); font-size: .78rem; color: var(--ink); }
+.flip-back p { margin: 0; }
+.node--flip .card { cursor: pointer; }
+.node--flip.is-focus .card { box-shadow: none; }
+.node--flip.is-focus .flip-face { box-shadow: 0 0 40px rgba(188, 208, 255, .25), 0 25px 60px rgba(0, 0, 0, .7); }
+
 /* discontinued: greyed out */
 .node--discontinued .card { filter: grayscale(1) brightness(.65); cursor: help; }
 .node--discontinued.is-focus .card { filter: grayscale(.7) brightness(.95); }

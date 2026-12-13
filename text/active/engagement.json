@@ -1,0 +1,62 @@
+{
+  "title": "Engagement",
+  "screens": [
+    {
+      "type": "media",
+      "heading": "Aerodrome",
+      "items": [
+        {
+          "type": "image",
+          "src": "web/Engagement_Aerodrome1.jpg",
+          "caption": "Filler caption: what happened at this session.",
+          "credit": "Emma Brown"
+        },
+        {
+          "type": "image",
+          "src": "web/Engagement_Aerodrome2.jpg",
+          "caption": "Filler caption for the second photo.",
+          "credit": "Emma Brown"
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "heading": "MODA",
+      "reverse": true,
+      "items": [
+        {
+          "type": "image",
+          "src": "web/Engagement_MODA1.jpg",
+          "fit": "contain",
+          "caption": "Filler caption: what happened at MODA.",
+          "credit": "Emma Brown"
+        },
+        {
+          "type": "image",
+          "src": "web/Engagement_MODA2.jpg",
+          "fit": "contain",
+          "caption": "Filler caption.",
+          "credit": "Emma Brown"
+        },
+        {
+          "type": "image",
+          "src": "web/Engagement_MODA3.jpg",
+          "fit": "contain",
+          "caption": "Filler caption.",
+          "credit": "Emma Brown"
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "heading": "Peru",
+      "items": [
+        {
+          "type": "image",
+          "src": "web/Engagement_Peru.jpg",
+          "caption": "Filler caption: the talk in Peru."
+        }
+      ]
+    }
+  ]
+}

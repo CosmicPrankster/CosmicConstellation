@@ -7,9 +7,16 @@
     "y": 45
   },
   {
-    "id": "project-beta",
-    "title": "Project Beta",
-    "summary": "One-line summary of the idea.",
+    "id": "cercocyclone",
+    "title": "Cercocyclone",
+    "summary": "Click to flip.",
+    "flip": {
+      "heading": "Cercocyclone",
+      "text": [
+        "Filler: one or two short lines about Cercocyclone.",
+        "Filler: as much or as little as you want to share."
+      ]
+    },
     "x": 33,
     "y": 18
   },
@@ -21,16 +28,16 @@
     "y": 54
   },
   {
-    "id": "project-delta",
-    "title": "Project Delta",
-    "summary": "One-line summary of the idea.",
+    "id": "aquilo",
+    "title": "Aquilo",
+    "summary": "Filler: one-line summary of Aquilo.",
     "x": 82,
     "y": 24
   },
   {
-    "id": "project-epsilon",
-    "title": "Project Epsilon",
-    "summary": "One-line summary of the idea.",
+    "id": "engagement",
+    "title": "Engagement",
+    "summary": "Filler: one-line summary of the engagement work.",
     "x": 27,
     "y": 84
   },

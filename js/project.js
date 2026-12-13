@@ -77,6 +77,7 @@ function createCarousel(container, items, onChange) {
       card._onDeactivate = () => v.pause();
     } else {
       card.innerHTML = imgTag(img(item.src), item.caption || item.headline || "Image", { noLabel: true });
+      if (item.fit === "contain") card.classList.add("fit-contain"); // show the whole picture
     }
     return card;
   });
@@ -126,8 +127,12 @@ function mediaScreen(s) {
   const { section, inner } = screenShell(s.reverse ? "reverse" : "");
   const carousel = el("div", { class: "carousel" });
   const caption = el("p", { class: "caption" });
-  inner.append(carousel, el("div", { class: "side-text" }, [el("h2", { class: "screen-heading", text: s.heading }), caption]));
-  section._init = () => createCarousel(carousel, s.items, item => { caption.textContent = item.caption || ""; });
+  const credit = el("p", { class: "credit" });
+  inner.append(carousel, el("div", { class: "side-text" }, [el("h2", { class: "screen-heading", text: s.heading }), caption, credit]));
+  section._init = () => createCarousel(carousel, s.items, item => {
+    caption.textContent = item.caption || "";
+    credit.textContent = item.credit ? "Photo: " + item.credit : "";
+  });
   return section;
 }
 
@@ -142,7 +147,8 @@ function learningsScreen(s) {
   section._init = () => createCarousel(carousel, items, (item, index) => {
     caption.replaceChildren(
       el("p", { class: "learning-headline", text: `${index + 1}. ${item.headline || ""}` }),
-      el("p", { class: "learning-body", text: item.body || "" }));
+      el("p", { class: "learning-body", text: item.body || "" }),
+      item.credit ? el("p", { class: "credit", text: "Photo: " + item.credit }) : document.createTextNode(""));
   });
   return section;
 }

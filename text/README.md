@@ -26,6 +26,7 @@ text/
 | `title`, `summary` | Shown on hover. Keep the summary to one short line |
 | `x`, `y` | Optional position in the cluster, 0–100 (% across / down) |
 | `image` | Optional. Leave out to use `images/active/<id>/cover.jpg` |
+| `flip` | Optional. Gives the project **no page**: clicking its card turns it over to show this instead, e.g. `{ "heading": "Cercocyclone", "text": ["A line.", "Another line."] }`. Keep it to two or three short lines |
 
 ## active/&lt;id&gt;.json — the project page
 Same format as the Reef-Recon showcase: full-screen sections you scroll through.
@@ -54,6 +55,8 @@ File names inside a page are relative to the project's folders, so
 ] }
 ```
 The YouTube `id` is the part after `youtu.be/` in a share link.
+Optional on any item: `"credit": "Emma Brown"` shows "Photo: Emma Brown" under the caption,
+and `"fit": "contain"` shows the whole picture instead of filling the card (good for tall photos).
 
 **audio** — player + spectrogram, arrows between recordings. Add `processed` to a
 track to get the unprocessed / processed switch; leave it out and the switch hides.

@@ -28,11 +28,16 @@ function buildConstellation(root, items, opts) {
   /* ---- nodes ----------------------------------------------------------- */
   const nodes = items.map((p, i) => {
     const r = seeded(hashStr(p.id));
-    const el = document.createElement(kind === "active" ? "a" : "div");
-    el.className = "node node--" + kind;
-    if (kind === "active") el.href = "project.html?p=" + encodeURIComponent(p.id);
+    // an active project with "flip" has no page: its card turns over instead
+    const flip = kind === "active" && p.flip;
+    const el = document.createElement(kind === "active" && !flip ? "a" : "div");
+    el.className = "node node--" + kind + (flip ? " node--flip" : "");
+    if (kind === "active" && !flip) el.href = "project.html?p=" + encodeURIComponent(p.id);
     else el.tabIndex = 0;
-    el.setAttribute("aria-label", kind === "active"
+    if (flip) { el.setAttribute("role", "button"); el.setAttribute("aria-pressed", "false"); }
+    el.setAttribute("aria-label", flip
+      ? `${p.title}: flip the card to read more`
+      : kind === "active"
       ? `${p.title}: ${p.summary || ""} — open project`
       : `${p.title} (discontinued): ${p.reason || ""}`);
 
@@ -42,7 +47,22 @@ function buildConstellation(root, items, opts) {
     el.style.setProperty("--rot", (r() * 12 - 6).toFixed(1) + "deg");
     el.style.setProperty("--delay", (i * 70) + "ms");
 
-    el.innerHTML = `
+    const caption = `
+        <figcaption>
+          <strong>${esc(p.title)}</strong>
+          ${kind === "active" ? `<span>${esc(p.summary)}</span>` : ""}
+        </figcaption>`;
+    if (flip) el.innerHTML = `
+      <figure class="card card--flip">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">${img}${caption}</div>
+          <div class="flip-face flip-back">
+            <strong>${esc(flip.heading || p.title)}</strong>
+            ${[].concat(flip.text || []).map(t => `<p>${esc(t)}</p>`).join("")}
+          </div>
+        </div>
+      </figure>`;
+    else el.innerHTML = `
       <figure class="card">
         ${img}
         <figcaption>
@@ -95,7 +115,10 @@ function buildConstellation(root, items, opts) {
     if (focus === i) return;
     focus = i;
     root.classList.toggle("has-focus", i >= 0);
-    nodes.forEach((n, j) => n.el.classList.toggle("is-focus", j === i));
+    nodes.forEach((n, j) => {
+      n.el.classList.toggle("is-focus", j === i);
+      if (j !== i) setFlipped(n, false); // turn a flipped card back when focus moves on
+    });
     if (i >= 0 && !reduce) {
       edges.forEach(e => {
         if (e.a === i) pulses.push({ from: e.a, to: e.b, t: 0 });
@@ -103,7 +126,16 @@ function buildConstellation(root, items, opts) {
       });
     }
   }
+  function setFlipped(n, on) {
+    if (!n.el.classList.contains("node--flip")) return;
+    n.el.classList.toggle("is-flipped", on);
+    n.el.setAttribute("aria-pressed", String(on));
+  }
   nodes.forEach((n, i) => {
+    const flips = n.el.classList.contains("node--flip");
+    if (flips) n.el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(n, !n.el.classList.contains("is-flipped")); }
+    });
     n.el.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") setFocus(i); });
     n.el.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") setFocus(-1); });
     n.el.addEventListener("focus", () => setFocus(i));
@@ -117,6 +149,7 @@ function buildConstellation(root, items, opts) {
     });
     n.el.addEventListener("click", e => {
       if (touched && !wasFocused) { e.preventDefault(); setFocus(i); }
+      else if (flips) { setFocus(i); setFlipped(n, !n.el.classList.contains("is-flipped")); }
       touched = false;
     });
   });

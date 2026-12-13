@@ -591,6 +591,13 @@ html, body {
 
 /* ---------- Additions for the portfolio ---------- */
 
+.credit {
+  margin: 1rem 0 0; font-family: var(--p-mono); font-size: 0.8rem;
+  letter-spacing: 0.04em; color: var(--p-muted);
+}
+.credit:empty { display: none; }
+.carousel-card.fit-contain img { object-fit: contain; }
+
 a { color: inherit; }
 
 .back-link {
