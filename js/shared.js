@@ -77,3 +77,24 @@ function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+
+/* Plain-text card backs: paragraphs split by blank lines; an optional first
+   line "# Heading" becomes the heading. */
+async function loadFlipText(path, title) {
+  try {
+    const res = await fetch(path, { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    const paras = (await res.text()).replace(/\r/g, "").split(/\n\s*\n/)
+      .map(t => t.trim()).filter(Boolean);
+    let heading = title;
+    if (paras[0] && paras[0].startsWith("# ")) {
+      const [first, ...rest] = paras[0].split("\n");
+      heading = first.slice(2).trim();
+      if (rest.length) paras[0] = rest.join("\n"); else paras.shift();
+    }
+    return { heading, text: paras };
+  } catch (err) {
+    console.warn("No card text at", path);
+    return { heading: title, text: ["More soon."] };
+  }
+}

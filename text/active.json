@@ -3,8 +3,8 @@
     "id": "reef-recon",
     "title": "Reef-Recon",
     "summary": "Listening to the reef with a diver-worn hydrophone.",
-    "x": 12,
-    "y": 45
+    "x": 22,
+    "y": 34
   },
   {
     "id": "cercocyclone",
@@ -17,35 +17,21 @@
         "Filler: as much or as little as you want to share."
       ]
     },
-    "x": 33,
-    "y": 18
-  },
-  {
-    "id": "project-gamma",
-    "title": "Project Gamma",
-    "summary": "One-line summary of the idea.",
-    "x": 52,
-    "y": 54
+    "x": 70,
+    "y": 26
   },
   {
     "id": "aquilo",
     "title": "Aquilo",
     "summary": "Filler: one-line summary of Aquilo.",
-    "x": 82,
-    "y": 24
+    "x": 33,
+    "y": 76
   },
   {
     "id": "engagement",
     "title": "Engagement",
     "summary": "Filler: one-line summary of the engagement work.",
-    "x": 27,
-    "y": 84
-  },
-  {
-    "id": "project-zeta",
-    "title": "Project Zeta",
-    "summary": "One-line summary of the idea.",
-    "x": 74,
-    "y": 82
+    "x": 80,
+    "y": 72
   }
 ]

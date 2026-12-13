@@ -4,13 +4,18 @@ A portfolio site in three full-screen sections (scroll snaps from one to the nex
 a short About section (you + PASI), then **Active** and **Discontinued** clusters of project images.
 Behind it all sits a faint constellation shaped like *Aquilolamna*, the extinct "eagle shark"
 (`js/aquilolamna.js`, points listed top-half only and mirrored).
-At rest they're just images. The constellation only appears through interaction:
+The projects aren't connected to each other, so nothing joins one card to another.
+Instead each card is its own small constellation, like a star sign (generated from its id,
+so it never changes):
 
-- move the cursor near the cards and lines start joining the ones around it;
-- hover a card: it comes forward, the whole figure surfaces faintly and its own links light up.
+- at rest, a few faint stars twinkle around each card;
+- bring the cursor close and that card's figure starts drawing itself, star to star;
+- hover a card: it comes forward, its figure is drawn in full with light running along it,
+  and the others fall back. Discontinued figures are dashed, with some stars burnt out.
 
 - **Active** (top cluster): ongoing concepts and ideas. Click one to open its project page.
 - **Discontinued** (bottom cluster, greyed out): hover to flash the reason it was dropped.
+  A card with `"flip": true` also turns over on click to show its text from `text/discontinued/<id>.txt`.
 
 It's plain HTML, CSS and JS with no build step, so it works on GitHub Pages as is.
 
@@ -21,6 +26,7 @@ It's plain HTML, CSS and JS with no build step, so it works on GitHub Pages as i
 - **Pictures:** `images/`, one folder per project. A `cover.jpg` in `images/active/<project-id>/`
   is used for its card automatically. See `images/README.md`.
 - **Sound:** `audio/active/<project-id>/`.
+- **Title font:** Bifur, in `fonts/` (see `fonts/README.md`).
 - **Look:** colours and fonts are the `:root` variables at the top of `css/style.css` (main page)
   and `css/project.css` (project pages; a project can also set its own `theme`).
 - **Background shark:** points in `js/aquilolamna.js` (top half only, mirrored).
@@ -41,7 +47,8 @@ with an unprocessed / processed switch), **learnings** (numbered carousel) or
 ```
 index.html             main page (about · active · discontinued)
 project.html           project page (one page for all projects)
-text/                  all the words (JSON)
+text/                  all the words (JSON, plus .txt card backs)
+fonts/                 Bifur, the title font
 images/                all the pictures, one folder per project
 audio/                 sound files, one folder per project
 css/style.css          main page styles + theme variables

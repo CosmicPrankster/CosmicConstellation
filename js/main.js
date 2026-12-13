@@ -18,7 +18,8 @@
     if (v != null) el.textContent = v;
   });
   document.title = S.name;
-  // about photos: a small stack; click (or wait) to bring the next to the front
+  // about photos: two at a time, overlapping; they swap with the next pair
+  // every few seconds (or on click)
   const photos = S.photos || (S.portrait ? [S.portrait] : []);
   const stack = document.getElementById("photos");
   const cards = photos.map((src, i) => {
@@ -29,15 +30,16 @@
     stack.appendChild(c);
     return c;
   });
-  let top = 0, timer;
+  const pairs = Math.ceil(cards.length / 2);
+  let pair = 0, timer;
   const show = () => cards.forEach((c, i) => {
-    const o = (i - top + cards.length) % cards.length;
-    c.dataset.pos = o <= 2 ? String(o) : "hidden";
+    c.dataset.slot = Math.floor(i / 2) === pair ? (i % 2 ? "b" : "a") : "hidden";
   });
-  const nextPhoto = () => { top = (top + 1) % cards.length; show(); };
-  const auto = () => { clearInterval(timer); if (cards.length > 1) timer = setInterval(nextPhoto, 5000); };
-  stack.addEventListener("click", () => { nextPhoto(); auto(); });
-  if (cards.length < 2) stack.disabled = true;
+  const nextPair = () => { pair = (pair + 1) % pairs; show(); };
+  const auto = () => { clearInterval(timer); if (pairs > 1) timer = setInterval(nextPair, 6000); };
+  stack.addEventListener("click", () => { nextPair(); auto(); });
+  if (pairs < 2) stack.disabled = true;
+  stack.classList.toggle("photos--single", cards.length < 2);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) auto();
   show();
 
@@ -64,6 +66,13 @@
     }
   }), { threshold: 0.55 });
   document.querySelectorAll(".page").forEach(s => io.observe(s));
+
+  // flip cards whose text lives in a .txt file: text/<section>/<id>.txt
+  await Promise.all([["active", active], ["discontinued", discontinued]].map(([kind, list]) =>
+    Promise.all(list.filter(p => p.flip === true || typeof p.flip === "string").map(async p => {
+      const file = typeof p.flip === "string" ? p.flip : `text/${kind}/${p.id}.txt`;
+      p.flip = await loadFlipText(file, p.title);
+    }))));
 
   buildConstellation(document.getElementById("constellation-active"), active, { kind: "active" });
   buildConstellation(document.getElementById("constellation-discontinued"), discontinued, { kind: "discontinued" });

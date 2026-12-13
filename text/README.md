@@ -9,13 +9,15 @@ text/
   active.json             the projects in the Active cluster
   discontinued.json       the projects in the Discontinued cluster
   active/<project-id>.json   the page you get when you click an active project
+  discontinued/<project-id>.txt   text on the back of a discontinued card that flips
 ```
 
 ## about.json
 | Field | What it is |
 |---|---|
 | `name` | Your name (the about heading and the browser tab) |
-| `photos` | Your photos, shown as a stack you can click through, e.g. `images/about/web/about_1.jpg` |
+| `role` | The short line under your name |
+| `photos` | Your photos, shown two at a time (1+2, then 3+4, …), swapping every few seconds or on click, e.g. `images/about/web/about_1.jpg` |
 | `about` | A list of paragraphs about you and PASI |
 | `email` | The one contact link |
 
@@ -93,5 +95,10 @@ Leave it out to use the site's own colours. Reef-Recon uses its ocean palette:
 folder) and `font` (`"system"` for the device's own font).
 
 ## discontinued.json
-A list of dropped projects: `id`, `title`, `reason` (keep it short, a few words) and optional `x`, `y`, `image`.
+A list of dropped projects: `id`, `title`, `reason` (one short sentence, shown on hover) and optional `x`, `y`, `image`.
 These don't open a page.
+
+Add `"flip": true` to make the card turn over when clicked. The back shows the text in
+`text/discontinued/<id>.txt` (plain text, paragraphs separated by a blank line; see
+`text/discontinued/README.md`). The same works for an active project: `"flip": true` reads
+`text/active/<id>.txt`, or give the text inline as `{ "heading": …, "text": [ … ] }`.

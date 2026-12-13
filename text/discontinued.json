@@ -1,30 +1,31 @@
 [
   {
     "id": "traces-edna",
-    "title": "Traces eDNA",
-    "reason": "Filler: market moved on.",
-    "x": 14,
-    "y": 38
+    "title": "TRACES eDNA",
+    "reason": "Hydrocyclone physics unable to effectively remove filter blinding particles.",
+    "flip": true,
+    "x": 22,
+    "y": 32
   },
   {
     "id": "site-suitability",
     "title": "SiteSuitability",
     "reason": "Filler: too costly to build.",
-    "x": 38,
-    "y": 72
+    "x": 68,
+    "y": 24
   },
   {
     "id": "old-three",
     "title": "Old Project Three",
     "reason": "Filler: merged into Alpha.",
-    "x": 61,
-    "y": 28
+    "x": 32,
+    "y": 76
   },
   {
     "id": "old-four",
     "title": "Old Project Four",
     "reason": "Filler: tech wasn't ready.",
-    "x": 85,
-    "y": 64
+    "x": 79,
+    "y": 70
   }
 ]
