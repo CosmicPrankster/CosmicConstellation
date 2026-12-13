@@ -16,44 +16,41 @@ It's plain HTML, CSS and JS with no build step, so it works on GitHub Pages as i
 
 ## Editing content
 
-Almost everything lives in **`js/content.js`**:
+- **Words:** `text/`. `about.json`, `active.json` (projects + their slide decks), `discontinued.json`. See `text/README.md`.
+- **Pictures:** `images/`. Drop a `cover.jpg` into `images/active/<project-id>/` and it's used automatically. See `images/README.md`.
+- **Look:** colours and fonts are the `:root` variables at the top of `css/style.css`.
+- **Background shark:** points in `js/aquilolamna.js` (top half only, mirrored).
 
-| What | Where |
-|---|---|
-| Name, about text, email | `SITE` |
-| Your photo | drop it in `assets/`, set `SITE.portrait` |
-| Active projects + their slide decks | `ACTIVE` |
-| Discontinued projects + reasons | `DISCONTINUED` |
+To add a project, add an entry to `text/active.json` and make a folder with the same `id` in `images/active/`.
+To remove one, delete both.
 
-Project images: add `image: "assets/my-thing.jpg"` to a project or slide. Leave it out and a generated placeholder is used.
-Positions: `x`/`y` (0–100) place each star in its constellation. Remove them and the stars are scattered automatically.
-Lines are generated from the positions, so moving stars reshapes the constellation.
-
-Slide types: `title`, `split`, `statement`, `image`, `stats`, `end` (see the comments in `content.js`).
 Deck URLs look like `deck.html?p=project-alpha#2`.
-
-Colours and fonts: the `:root` variables at the top of `css/style.css`.
 
 ## Files
 
 ```
-index.html          main page
-deck.html           slide deck (one page for all projects)
-css/style.css       main styles + theme variables
-css/deck.css        deck styles
-js/content.js       ← your content
-js/shared.js        placeholder images
-js/aquilolamna.js   background constellation figure
-js/constellation.js the interactive constellation
-js/main.js          main page wiring
-js/deck.js          deck navigation (arrows / space / swipe / dots / Esc)
+index.html             main page (about · active · discontinued)
+deck.html              slide deck (one page for all projects)
+text/                  all the words (JSON)
+images/                all the pictures, one folder per project
+css/style.css          main styles + theme variables
+css/deck.css           deck styles
+js/shared.js           loading text + images, placeholders
+js/aquilolamna.js      background constellation
+js/constellation.js    the interactive project clusters
+js/main.js             main page wiring
+js/deck.js             deck navigation (arrows / space / swipe / dots / Esc)
 ```
 
 ## Local preview
 
+The text is loaded from `text/`, so open it through a small local server rather than double-clicking `index.html`:
+
 ```bash
 python3 -m http.server
 ```
+
+then visit http://localhost:8000.
 
 ## Publishing on GitHub Pages
 

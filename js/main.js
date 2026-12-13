@@ -1,6 +1,17 @@
-/* Main page wiring: fills in content from content.js and builds the clusters. */
-(function () {
-  const S = window.SITE;
+/* Main page wiring: loads text/*.json and builds the page. */
+(async function () {
+  drawAquilolamna(document.getElementById("aquilolamna"));
+
+  let content;
+  try { content = await loadContent(); }
+  catch (err) {
+    document.querySelector("main").innerHTML = `<p class="load-error">Couldn't load the text files.
+      Open the site through a web server (GitHub Pages, or <code>python3 -m http.server</code>),
+      not straight from the file.</p>`;
+    console.error(err);
+    return;
+  }
+  const { site: S, active, discontinued } = content;
 
   document.querySelectorAll("[data-site]").forEach(el => {
     const v = S[el.dataset.site];
@@ -35,7 +46,6 @@
   }), { threshold: 0.55 });
   document.querySelectorAll(".page").forEach(s => io.observe(s));
 
-  drawAquilolamna(document.getElementById("aquilolamna"));
-  buildConstellation(document.getElementById("constellation-active"), window.ACTIVE, { kind: "active" });
-  buildConstellation(document.getElementById("constellation-discontinued"), window.DISCONTINUED, { kind: "discontinued" });
+  buildConstellation(document.getElementById("constellation-active"), active, { kind: "active" });
+  buildConstellation(document.getElementById("constellation-discontinued"), discontinued, { kind: "discontinued" });
 })();

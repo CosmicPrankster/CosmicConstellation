@@ -36,20 +36,21 @@ function buildConstellation(root, items, opts) {
       ? `${p.title}: ${p.summary || ""} — open slide deck`
       : `${p.title} (discontinued): ${p.reason || ""}`);
 
-    const img = p.image || placeholderImage(p.title, { mono: kind === "discontinued", noLabel: true });
+    const img = imgTag(projectImage(kind, p.id, p.image), p.title,
+      { mono: kind === "discontinued", noLabel: true });
     el.style.setProperty("--size", Math.round(140 + r() * 45) + "px");
     el.style.setProperty("--rot", (r() * 12 - 6).toFixed(1) + "deg");
     el.style.setProperty("--delay", (i * 70) + "ms");
 
     el.innerHTML = `
       <figure class="card">
-        <img src="${img}" alt="" loading="lazy" draggable="false">
+        ${img}
         <figcaption>
-          <strong>${p.title}</strong>
-          ${kind === "active" ? `<span>${p.summary || ""}</span>` : ""}
+          <strong>${esc(p.title)}</strong>
+          ${kind === "active" ? `<span>${esc(p.summary)}</span>` : ""}
         </figcaption>
       </figure>
-      ${kind === "discontinued" ? `<span class="reason" role="tooltip">${p.reason || ""}</span>` : ""}`;
+      ${kind === "discontinued" ? `<span class="reason" role="tooltip">${esc(p.reason)}</span>` : ""}`;
     root.appendChild(el);
 
     return {

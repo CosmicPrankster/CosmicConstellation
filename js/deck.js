@@ -1,11 +1,11 @@
 /* Slide deck: deck.html?p=<project-id>#<slide-number>
    Navigate with ← → / space / PageUp PageDown / Home End, the buttons,
    the dots, or by swiping. Esc goes back to the constellation. */
-(function () {
+(async function () {
+  const { site, active } = await loadContent();
   const id = new URLSearchParams(location.search).get("p");
-  const project = window.ACTIVE.find(p => p.id === id);
+  const project = active.find(p => p.id === id);
   const stage = document.getElementById("stage");
-  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   if (!project) {
     stage.innerHTML = `<section class="slide is-current"><div class="slide-inner center">
@@ -14,14 +14,19 @@
     return;
   }
 
-  document.title = `${project.title} — ${window.SITE.name}`;
+  document.title = `${project.title} — ${site.name}`;
 
-  const img = (src, label) => `<img src="${esc(src || placeholderImage(label))}" alt="">`;
+  // slide images: a bare file name is looked up in images/active/<id>/;
+  // the title slide falls back to the project's cover.jpg
+  const img = (file, label, isTitle) => {
+    if (!file && !isTitle) return `<img src="${placeholderImage(label)}" alt="">`;
+    return imgTag(projectImage("active", project.id, file), label);
+  };
 
   const renderers = {
     title: s => `<div class="slide-inner layout-title">
         <div><h1>${esc(s.title)}</h1><p class="lead">${esc(s.subtitle)}</p></div>
-        <div class="media">${img(s.image, s.title)}</div></div>`,
+        <div class="media">${img(s.image, s.title, true)}</div></div>`,
     split: s => `<div class="slide-inner layout-split">
         <div><h2>${esc(s.heading)}</h2>
         <ul>${(s.bullets || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>

@@ -33,3 +33,37 @@ function placeholderImage(label, opts = {}) {
     `text-anchor="middle" opacity=".85">${label.replace(/[<&]/g, "")}</text>`) + `</svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
+
+/* ---- content loading ----------------------------------------------------
+   Text lives in /text/*.json, images in /images/<section>/<project-id>/.
+   (Needs to be served over http — GitHub Pages or `python3 -m http.server`.) */
+async function loadContent() {
+  const get = f => fetch("text/" + f, { cache: "no-cache" }).then(r => {
+    if (!r.ok) throw new Error("Could not load text/" + f);
+    return r.json();
+  });
+  const [site, active, discontinued] = await Promise.all(
+    [get("about.json"), get("active.json"), get("discontinued.json")]);
+  return { site, active, discontinued };
+}
+
+/* Resolve a project image. A bare file name ("slide-2.jpg") is looked up in
+   the project's own folder; a path with a "/" is used as is; nothing at all
+   means the folder's cover.jpg. */
+function projectImage(section, id, file) {
+  if (!file) file = "cover.jpg";
+  return file.includes("/") ? file : `images/${section}/${id}/${file}`;
+}
+
+/* <img> markup that swaps in a generated placeholder if the file is missing. */
+function imgTag(src, fallbackLabel, opts = {}) {
+  const ph = placeholderImage(fallbackLabel, opts).replace(/"/g, "&quot;");
+  return `<img src="${src.replace(/"/g, "&quot;")}" alt="" draggable="false" ` +
+    `onerror="this.onerror=null;this.src='${ph.replace(/'/g, "%27")}'">`;
+}
+
+/* Escape text for HTML. */
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}

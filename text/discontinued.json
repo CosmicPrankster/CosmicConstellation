@@ -1,0 +1,30 @@
+[
+  {
+    "id": "old-one",
+    "title": "Old Project One",
+    "reason": "Filler: market moved on.",
+    "x": 14,
+    "y": 38
+  },
+  {
+    "id": "old-two",
+    "title": "Old Project Two",
+    "reason": "Filler: too costly to build.",
+    "x": 38,
+    "y": 72
+  },
+  {
+    "id": "old-three",
+    "title": "Old Project Three",
+    "reason": "Filler: merged into Alpha.",
+    "x": 61,
+    "y": 28
+  },
+  {
+    "id": "old-four",
+    "title": "Old Project Four",
+    "reason": "Filler: tech wasn't ready.",
+    "x": 85,
+    "y": 64
+  }
+]
