@@ -1,3 +1,3 @@
-Filler: replace this file with the story of TRACES eDNA.
+This project looked at how to facilitate eDNA sampling in turbid water environments using hydrocyclones.
 
-Each paragraph is separated by a blank line, like this one. Keep it to a few short paragraphs; the back of the card scrolls if it runs long.
+Despite being powerful at separating particles, those which blind the filter persisted. The physics and practicality of removing these particles in field situations requires solutions beyond just mechanical separation.

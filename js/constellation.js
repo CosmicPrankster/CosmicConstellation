@@ -52,7 +52,7 @@ function buildConstellation(root, items, opts) {
     const caption = `
         <figcaption>
           <strong>${esc(p.title)}</strong>
-          ${!dead && p.summary ? `<span>${esc(p.summary)}</span>` : ""}
+          ${p.summary ? `<span>${esc(p.summary)}</span>` : ""}
         </figcaption>`;
     const front = flip ? `
       <figure class="card card--flip">
@@ -176,14 +176,16 @@ function buildConstellation(root, items, opts) {
   }, { threshold: 0.2 }).observe(root);
 
   /* ---- sizing ---------------------------------------------------------- */
-  let W, H, dpr, focusScale = 1.3, unit = 1;
+  let W, H, dpr, focusScale = 1.3, flipScale = 1.75, unit = 1;
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = root.clientWidth; H = root.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
     nodes.forEach(n => { n.size = parseFloat(getComputedStyle(n.el).getPropertyValue("--size")) || 260; });
-    focusScale = parseFloat(getComputedStyle(root).getPropertyValue("--focus-scale")) || 1.3;
+    const cs = getComputedStyle(root);
+    focusScale = parseFloat(cs.getPropertyValue("--focus-scale")) || 1.3;
+    flipScale = parseFloat(cs.getPropertyValue("--flip-scale")) || focusScale;
     unit = Math.min(1, W / 900); // figures shrink a little on narrow screens
   }
   addEventListener("resize", resize);
@@ -238,15 +240,16 @@ function buildConstellation(root, items, opts) {
     nodes.forEach((n, i) => {
       const fx = reduce ? 0 : Math.sin(t * 0.5 + n.phase) * n.amp;
       const fy = reduce ? 0 : Math.cos(t * 0.4 + n.phase * 1.3) * n.amp;
-      // keep the whole card on screen whatever the container size
-      const hw = n.size / 2 + 8, hh = n.size / 3 + 8;
+      // keep the whole card on screen (at its current size) whatever the container size
+      const hw = Math.min(n.size * n.scale / 2 + 8, W / 2), hh = Math.min(n.size * n.scale / 3 + 8, H / 2);
       const bx = Math.min(Math.max((n.px / 100) * W, hw), W - hw);
       const by = Math.min(Math.max((n.py / 100) * H, hh), H - hh);
       n.x = bx + fx - par.x * n.depth * 16;
       n.y = by + fy - par.y * n.depth * 16;
       n.el.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0)`;
       // track the CSS scale so the figure sits just outside the card
-      const target = focus === i ? focusScale : focus >= 0 ? 0.92 : 1;
+      const target = focus === i ? (n.el.classList.contains("is-flipped") ? flipScale : focusScale)
+        : focus >= 0 ? 0.92 : 1;
       n.scale += (target - n.scale) * 0.14;
 
       // how much of the figure is drawn: all of it on focus, some of it

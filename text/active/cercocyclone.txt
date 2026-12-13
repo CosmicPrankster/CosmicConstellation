@@ -1,0 +1,3 @@
+Parasite monitoring in the field often consists of looking for a needle in a haystack. In aquatic environments, how do we reduce the effective volume needed for sampling?
+
+This system reduces the volume of a sample whilst retaining parasite numbers (efficiency depends on parasite size, density, etc.). The aim is to increase detection sensitivity for practitioners sampling for parasites in the field.

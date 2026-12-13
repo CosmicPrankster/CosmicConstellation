@@ -46,7 +46,7 @@ main { position: relative; z-index: 1; }
 .aquilolamna {
   position: fixed; z-index: 0; pointer-events: none;
   left: 50%; top: 50%;
-  width: min(1200px, 120vw); height: auto; aspect-ratio: 900 / 660;
+  width: min(1200px, 120vw); height: auto; aspect-ratio: 900 / 700;
   transform: translate(-50%, -50%) rotate(-14deg);
   opacity: .35;
   transition: opacity 1s ease, transform 1.4s var(--ease-out);
@@ -150,6 +150,7 @@ body[data-section="discontinued"] .aquilolamna {
   position: relative; flex: 1; width: 100%; max-width: 1100px; margin: 0 auto;
   min-height: 520px;
   --focus-scale: 1.3; /* how much a card grows on hover (constellation.js reads this) */
+  --flip-scale: 1.75; /* …and when turned over, so the back is readable */
 }
 .constellation-lines { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 
@@ -193,11 +194,15 @@ body[data-section="discontinued"] .aquilolamna {
   box-shadow: 0 0 40px rgba(188, 208, 255, .25), 0 25px 60px rgba(0, 0, 0, .7);
   transition-delay: 0s;
 }
+.constellation.is-visible .node.is-focus.is-flipped .card {
+  transform: translate(-50%, -50%) rotate(0deg) scale(var(--flip-scale));
+}
 .node:focus-visible .card { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .card figcaption {
   position: absolute; inset: auto 0 0 0; padding: .9rem .7rem .55rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+  background: linear-gradient(transparent, rgba(0, 0, 0, .75) 35%, rgba(0, 0, 0, .9));
+  padding-top: 1.6rem;
   font-size: .7rem; line-height: 1.35;
   opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s;
 }
@@ -220,9 +225,10 @@ body[data-section="discontinued"] .aquilolamna {
 .flip-back {
   transform: rotateY(180deg);
   display: flex; flex-direction: column; gap: .4rem;
-  padding: .9rem 1rem; background: #17171c; border: 1px solid rgba(188, 208, 255, .25);
-  font-size: .66rem; line-height: 1.45; color: #c4c4cc;
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: .7rem .85rem; background: #17171c; border: 1px solid rgba(188, 208, 255, .25);
+  font-size: .58rem; line-height: 1.42; color: #c4c4cc;
+  /* grows taller than the card if the text needs it */
+  bottom: auto; min-height: 100%;
 }
 .flip-back > :first-child { margin-top: auto; }
 .flip-back > :last-child { margin-bottom: auto; }
@@ -258,8 +264,10 @@ body[data-section="discontinued"] .aquilolamna {
   .about { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   #about-body { text-align: left; }
   .photos { width: min(82vw, 340px); }
-  .constellation { min-height: 560px; --focus-scale: 1.5; }
+  .constellation { min-height: 560px; --focus-scale: 1.5; --flip-scale: 2.4; }
   .node { --size: 150px !important; }
+  .flip-back { font-size: .37rem; line-height: 1.35; padding: .45rem .55rem; gap: .25rem; }
+  .flip-back strong { font-size: .52rem; }
   .reason { top: calc(var(--size) * .58); max-width: 70vw; }
   .aquilolamna { width: 150vw; transform: translate(-50%, -50%) rotate(-60deg); }
   body[data-section="active"] .aquilolamna,

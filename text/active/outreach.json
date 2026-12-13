@@ -1,5 +1,17 @@
 {
-  "title": "Engagement",
+  "title": "Outreach",
+  "theme": {
+    "bg": "#0b100c",
+    "surface": "#141c15",
+    "border": "#223026",
+    "track": "#2d4033",
+    "text": "#f1f5ee",
+    "muted": "#9db39f",
+    "accent": "#e7c46a",
+    "accent2": "#a8d5a2",
+    "light": "#eef6e8",
+    "font": "system"
+  },
   "screens": [
     {
       "type": "media",

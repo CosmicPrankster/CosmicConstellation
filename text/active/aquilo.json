@@ -1,14 +1,26 @@
 {
   "title": "Aquilo",
+  "theme": {
+    "bg": "#05080f",
+    "surface": "#0c1420",
+    "border": "#17243a",
+    "track": "#22324d",
+    "text": "#eef3fa",
+    "muted": "#8a9bb8",
+    "accent": "#cfe3ff",
+    "accent2": "#9fb8e8",
+    "light": "#e6efff",
+    "font": "system"
+  },
   "screens": [
     {
       "type": "media",
-      "heading": "Filler heading",
+      "heading": "Concept",
       "items": [
         {
           "type": "image",
-          "src": "photo-1.jpg",
-          "caption": "Filler caption. Put photos in images/active/aquilo/ and name them here."
+          "src": "web/Aquilo_main.jpg",
+          "caption": "Filler caption: what the sketch shows (an eDNA sampler riding on a whale, triggered when it feeds)."
         },
         {
           "type": "image",

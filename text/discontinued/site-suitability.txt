@@ -1,0 +1,3 @@
+This web app scraped data and images from environmental sites and satellite images to estimate, at a given site in the UK, how much water could filter through a given pore size before the filter was clogged.
+
+The project was discontinued because practitioners didn't communicate a need for the product and cited condition variability as a reason to not trust the output.
