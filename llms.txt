@@ -20,57 +20,11 @@ What if we could listen to the reef in real time?
 
 With Dave Blackham, Ian Phillips, Steve Simpson & Isla Keesje-Davidson
 
-Project page: https://cosmicprankster.github.io/CosmicConstellation/project.html?p=reef-recon
+Divers spend hours on reefs and hear almost none of it. Reef-Recon is a diver-worn hydrophone that lets you listen to the reef in real time while you dive.
 
-#### Field Documentation
+The prototype was tested on day and night dives and snorkels at Mafia Island, Tanzania. The night dive at the feeding station was loud and properly engaging, but without someone explaining what you're hearing, it's just noise.
 
-Setup took 2 minutes
-
-Placement was not uncomfortable although felt precarious and adds to overall kit.
-
-All in all, prep took 10 minutes before a dive.
-
-Entry felt precarious with hydrophone having to be held against chest
-
-Kit was comfortable underwater not restricting movement. Adjusting volume was easy.
-
-Cords hung low. Headphones played good sound level out.
-
-Hydrophone was guided but this didn't produce discernible features for a non-expert.
-
-Prototype was also tested in a context closer to snorkelling
-
-#### Listening to the Reef
-
-Night Dive, Feeding Station @ Mafia Island, Tanzania.
-
-Night Dive, Feeding Station @ Mafia Island, Tanzania.
-
-Night Dive, Feeding Station @ Mafia Island, Tanzania.
-
-Night Dive, Feeding Station @ Mafia Island, Tanzania.
-
-Day dive.
-
-Snorkel test.
-
-#### Learnings
-
-The diver is the loudest thing on the reef: My own breathing was not overly dominant but definitely present. I only heard the reef between breaths, and any knock on the cable cut through everything.
-
-Timing matters more than hardware: The night dive at the feeding station was loud and properly engaging. Day dives and snorkels were way quieter and pretty fleeting. Also had great sound off (what I think was) a small feeding station at 1600 right off the shore, but didn't get it recorded.
-
-People hear just noise until the sounds are explained: Other divers were really into the idea, but I think mostly for the novelty. Without someone telling you what you're hearing, it's just noise.
-
-The kit hid its own problems: Turns out the hydrophone wasn't getting power, kit leaked. I don't have easy access to places where I can quick test some of this stuff (at the moment) and travelling to Tanzania each time is not feasible.
-
-#### Systems
-
-System 1 – Diver System — Divers spend hours on reefs and hear almost none of it. — A single recreational diver uses and runs it themselves — Could be great for rebreathers (no bubbles) — Needs a quick pre-dive session so people know what they're listening to — Could affect breathing and attention, I'm applying for PADI foundation but is unlikely — better casing and battery system, and trying out two-hydrophone layouts — Your thoughts: would scientific divers actually use a real-time rig to track down what's making a sound? What does it need to achieve for filmmakers or other potential groups?
-
-System 2 – Snorkeller System — Most people on a reef trip never dive and are even less aware/able to access these soundscapes. — Buoy with one hydrophone hung a couple of metres down, and 4+ headphones for a snorkel group — A great ecotourism activity, best at dusk — prototype in the new year, aiming for 3 paid pilot sessions by [month] — Your thoughts: do you have any other visitor facing sites (not aquarium or SixSenses) that you might be able to make an introduction with?
-
-System 3 – Scientist System — Most reef sounds come from animals no one's identified yet. You need to hear and see the source at the same time. — Permanent listening station at a fixed spot — 4 hydrophones to work out where sounds come from — Powered by a buoy at the surface? — Synced video so sounds can be matched to species and behaviour later? — Could sit at a restoration site to show what's coming back? Could incorporate the array into an artificial reef structure? — Could become familiar with a reef soundscape like your backyard — work out a pilot design and a site — From you: would you be up for co-designing a pilot and going for funding together?
+More directions are being explored, from snorkel groups to listening stations for scientists. The detail isn't public yet, so get in touch if you'd like to hear more.
 
 ### Cercocyclone
 
