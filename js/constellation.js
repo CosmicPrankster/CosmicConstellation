@@ -49,10 +49,14 @@ function buildConstellation(root, items, opts) {
     el.style.setProperty("--rot", (r() * 6 - 3).toFixed(1) + "deg");
     el.style.setProperty("--delay", (i * 90) + "ms");
 
+    // collaborators: a quiet "with …" line under the caption (and on the card's back)
+    const withLine = p.collaborators && p.collaborators.length
+      ? `<small class="collab">with ${esc(listWords([].concat(p.collaborators)))}</small>` : "";
     const caption = `
         <figcaption>
           <strong>${esc(p.title)}</strong>
           ${p.summary ? `<span>${esc(p.summary)}</span>` : ""}
+          ${withLine}
         </figcaption>`;
     const front = flip ? `
       <figure class="card card--flip">
@@ -61,6 +65,7 @@ function buildConstellation(root, items, opts) {
           <div class="flip-face flip-back">
             <strong>${esc(flip.heading || p.title)}</strong>
             ${[].concat(flip.text || []).map(t => `<p>${richText(t)}</p>`).join("")}
+            ${withLine}
           </div>
         </div>
       </figure>` : `<figure class="card">${img}${caption}</figure>`;

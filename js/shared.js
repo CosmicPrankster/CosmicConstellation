@@ -104,3 +104,8 @@ function richText(t) {
   return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
     (_, label, url) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
 }
+
+/* ["A", "B", "C"] -> "A, B & C" */
+function listWords(xs) {
+  return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " & " + xs[xs.length - 1];
+}

@@ -35,6 +35,12 @@ def rich(s):
     return LINK.sub(lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', esc(s))
 
 
+def words(xs):
+    """["A", "B", "C"] -> "A, B & C" (same as js/shared.js)."""
+    xs = list(xs)
+    return "".join(xs) if len(xs) < 2 else ", ".join(xs[:-1]) + " & " + xs[-1]
+
+
 def plain(s):
     """[label](url) -> label (url), for plain-text descriptions."""
     return LINK.sub(lambda m: f"{m.group(1)} ({m.group(2)})", str(s or ""))
@@ -94,6 +100,8 @@ def project_html(kind, p):
     rows = [f"<h3>{esc(p['title'])}</h3>"]
     if p.get("summary"):
         rows.append(f"<p>{esc(p['summary'])}</p>")
+    if p.get("collaborators"):
+        rows.append(f"<p>With {esc(words(p['collaborators']))}</p>")
     if kind == "discontinued" and p.get("reason"):
         rows.append(f"<p>Why it stopped: {esc(p['reason'])}</p>")
     _, back = flip_text(kind, p)
@@ -110,6 +118,8 @@ def project_md(kind, p):
     lines = [f"### {p['title']}", ""]
     if p.get("summary"):
         lines += [p["summary"], ""]
+    if p.get("collaborators"):
+        lines += [f"With {words(p['collaborators'])}", ""]
     if kind == "discontinued" and p.get("reason"):
         lines += [f"Why it stopped: {p['reason']}", ""]
     _, back = flip_text(kind, p)

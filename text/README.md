@@ -26,6 +26,7 @@ text/
 |---|---|
 | `id` | Short name, no spaces, e.g. `reef-recon`. Must match `text/active/<id>.json`, `images/active/<id>/` and (if it has sound) `audio/active/<id>/` |
 | `title`, `summary` | Shown on hover. Keep the summary to one short line |
+| `collaborators` | Optional list of names, shown small under the caption (and on a flip card's back), e.g. `["Dave Blackham", "Ian Phillips"]` |
 | `x`, `y` | Optional position in the cluster, 0–100 (% across / down) |
 | `image` | Optional. Leave out to use `images/active/<id>/cover.jpg` |
 | `flip` | Optional. Gives the project **no page**: clicking its card turns it over to show this instead, e.g. `{ "heading": "Cercocyclone", "text": ["A line.", "Another line."] }`. Keep it to two or three short lines |

@@ -18,6 +18,8 @@ Website: https://cosmicprankster.github.io/CosmicConstellation/
 
 What if we could listen to the reef in real time?
 
+With Dave Blackham, Ian Phillips, Steve Simpson & Isla Keesje-Davidson
+
 Project page: https://cosmicprankster.github.io/CosmicConstellation/project.html?p=reef-recon
 
 #### Field Documentation
@@ -74,6 +76,8 @@ System 3 – Scientist System — Most reef sounds come from animals no one's id
 
 How can we facilitate parasite monitoring in turbid water environments?
 
+With Schistosome Group (NHM)
+
 Parasite monitoring in the field often consists of looking for a needle in a haystack. In aquatic environments, how do we reduce the effective volume needed for sampling?
 
 This system reduces the volume of a sample whilst retaining parasite numbers (efficiency depends on parasite size, density, etc.). The aim is to increase detection sensitivity for practitioners sampling for parasites in the field.
@@ -81,6 +85,8 @@ This system reduces the volume of a sample whilst retaining parasite numbers (ef
 ### Aquilo
 
 What if we could trigger eDNA samples through events and interactions?
+
+With Fleur Visser, Henk-Jan Hoving & Luke Muscutt
 
 Who was there when this happened? Responding to events enables eDNA sampling’s potential which has previously been limited by eDNA’s capacity to get lost in both space and time.
 
